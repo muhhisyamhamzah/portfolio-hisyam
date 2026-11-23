@@ -1,0 +1,472 @@
+{
+ "sismon": [
+  {
+   "src": "/projects/sismon/00.webp",
+   "w": 1600,
+   "h": 1261,
+   "title": "Tampilan awal: dashboard admin",
+   "desc": "Ringkasan petugas aktif, logbook hari ini, kendala, dan jam lembur.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/01.webp",
+   "w": 1200,
+   "h": 1535,
+   "title": "Flowchart alur utama",
+   "desc": "Urutan masuk, cek peran, lalu alur Petugas, Admin, dan Super Admin.",
+   "kind": "flow"
+  },
+  {
+   "src": "/projects/sismon/02.webp",
+   "w": 1600,
+   "h": 1000,
+   "title": "Masuk",
+   "desc": "Masuk dengan email dan kata sandi. Akun yang tidak valid atau nonaktif ditolak.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/03.webp",
+   "w": 1600,
+   "h": 1427,
+   "title": "Petugas · Dashboard",
+   "desc": "Catatan hari ini, shift hari ini dan besok, serta lembur yang menunggu.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/04.webp",
+   "w": 495,
+   "h": 2400,
+   "title": "Petugas · Dashboard di HP",
+   "desc": "Petugas memakai Sismon dari HP.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/05.webp",
+   "w": 1200,
+   "h": 2262,
+   "title": "Petugas · Catatan harian",
+   "desc": "Foto diambil langsung dari kamera (tanpa galeri), 1 sampai 5 foto, lalu isi keterangan.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/06.webp",
+   "w": 238,
+   "h": 2400,
+   "title": "Petugas · Catatan harian di HP",
+   "desc": "Tombol Buka kamera, supaya foto lama tidak bisa dipakai.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/07.webp",
+   "w": 1600,
+   "h": 1000,
+   "title": "Petugas · Rekap harian",
+   "desc": "Catatan dan kendala yang sudah dikirim.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/08.webp",
+   "w": 761,
+   "h": 2400,
+   "title": "Petugas · Rekap harian di HP",
+   "desc": "",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/09.webp",
+   "w": 1600,
+   "h": 1000,
+   "title": "Petugas · Jadwal saya",
+   "desc": "Jadwal 7 hari atau kalender, dan ajukan tukar shift.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/10.webp",
+   "w": 780,
+   "h": 2150,
+   "title": "Petugas · Jadwal di HP",
+   "desc": "",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/11.webp",
+   "w": 1600,
+   "h": 1193,
+   "title": "Petugas · Lembur",
+   "desc": "Menjawab penugasan lembur dari admin.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/12.webp",
+   "w": 717,
+   "h": 2400,
+   "title": "Petugas · Lembur di HP",
+   "desc": "",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/13.webp",
+   "w": 1600,
+   "h": 1341,
+   "title": "Petugas · Profil",
+   "desc": "",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/14.webp",
+   "w": 465,
+   "h": 2400,
+   "title": "Petugas · Profil di HP",
+   "desc": "",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/15.webp",
+   "w": 1200,
+   "h": 1682,
+   "title": "Admin · Laporan petugas",
+   "desc": "Logbook dan kendala dalam satu daftar, dengan penanda laporan yang perlu dicek.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/16.webp",
+   "w": 1600,
+   "h": 1486,
+   "title": "Admin · Pengajuan lembur",
+   "desc": "Buat penugasan lembur, cek dulu sebagai draf, lalu kirim ke petugas.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/17.webp",
+   "w": 1600,
+   "h": 1244,
+   "title": "Admin · Jadwal shift",
+   "desc": "Isi massal, salin minggu sebelumnya, proses tukar shift, export Excel.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/18.webp",
+   "w": 1600,
+   "h": 1013,
+   "title": "Admin · Data petugas",
+   "desc": "",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/19.webp",
+   "w": 1600,
+   "h": 1353,
+   "title": "Admin · Rekapitulasi",
+   "desc": "Rekap per petugas: hari tercatat, logbook, kendala, jam lembur. Bisa diunduh.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/20.webp",
+   "w": 1600,
+   "h": 1341,
+   "title": "Admin · Profil",
+   "desc": "",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/21.webp",
+   "w": 1600,
+   "h": 1261,
+   "title": "Admin Pengawas · Dashboard",
+   "desc": "Mode hanya lihat dan unduh: tombol ubah, buat, dan hapus disembunyikan.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/22.webp",
+   "w": 1200,
+   "h": 1682,
+   "title": "Admin Pengawas · Laporan petugas",
+   "desc": "",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/23.webp",
+   "w": 1600,
+   "h": 1000,
+   "title": "Admin Pengawas · Lembur",
+   "desc": "Hanya pantauan dan unduh PDF.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/24.webp",
+   "w": 1600,
+   "h": 1111,
+   "title": "Admin Pengawas · Jadwal shift",
+   "desc": "Hanya lihat dan export Excel.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/25.webp",
+   "w": 1600,
+   "h": 1013,
+   "title": "Admin Pengawas · Data petugas",
+   "desc": "",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/26.webp",
+   "w": 1600,
+   "h": 1353,
+   "title": "Admin Pengawas · Rekapitulasi",
+   "desc": "",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/27.webp",
+   "w": 1600,
+   "h": 1341,
+   "title": "Admin Pengawas · Profil",
+   "desc": "",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/28.webp",
+   "w": 1200,
+   "h": 1646,
+   "title": "Super Admin · Kelola akun",
+   "desc": "Tambah akun, nonaktifkan, reset sandi. Semua tercatat di log audit.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/sismon/29.webp",
+   "w": 1600,
+   "h": 1371,
+   "title": "Super Admin · Kelola arsip foto",
+   "desc": "Unduh atau hapus foto lama per periode, dengan konfirmasi mengetik \"HAPUS\".",
+   "kind": "shot"
+  }
+ ],
+ "contract": [
+  {
+   "src": "/projects/contract/00.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Tampilan awal: Beranda",
+   "desc": "Kontrak yang perlu ditindaklanjuti: sudah lewat dan habis dalam 90 hari.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/contract/01.webp",
+   "w": 1200,
+   "h": 2060,
+   "title": "Flowchart alur pengguna",
+   "desc": "Dari masuk, mengurus kontrak, sampai pengingat otomatis.",
+   "kind": "flow"
+  },
+  {
+   "src": "/projects/contract/02.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Masuk",
+   "desc": "Masuk dengan email kantor dan kata sandi.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/contract/03.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Gagal masuk",
+   "desc": "Pesan jelas, dan akun dikunci sementara setelah beberapa kali salah.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/contract/04.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Beranda",
+   "desc": "Agenda kontrak diurutkan dari yang paling mendesak.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/contract/05.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Notifikasi pengingat",
+   "desc": "Pengingat 3, 2, dan 1 bulan sebelum kontrak habis.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/contract/06.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Daftar kontrak",
+   "desc": "Cari, filter status, urutkan, dan unduh Excel.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/contract/07.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Detail kontrak",
+   "desc": "Data kontrak, ketentuan, dan semua dokumen PKS serta adendum.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/contract/08.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Riwayat kontrak",
+   "desc": "Siapa, kapan, dan apa yang diubah.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/contract/09.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Catat adendum",
+   "desc": "Kontrak diperpanjang di kontrak yang sama, bukan kontrak baru.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/contract/10.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Ubah data kontrak",
+   "desc": "Status perpanjangan, data, dan ketentuan kontrak.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/contract/11.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Tandai selesai",
+   "desc": "Dengan keterangan, supaya pengingat berhenti.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/contract/12.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Tambah kontrak",
+   "desc": "Isi data, ketentuan, dan unggah file PKS.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/contract/13.webp",
+   "w": 1200,
+   "h": 1740,
+   "title": "Flowchart alur admin",
+   "desc": "Kelola akun dan cek riwayat perubahan.",
+   "kind": "flow"
+  },
+  {
+   "src": "/projects/contract/14.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Admin · Akun pengguna",
+   "desc": "Daftar akun aktif dan nonaktif beserta alasannya.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/contract/15.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Admin · Tambah akun",
+   "desc": "Isi nama, email kantor, jabatan, dan peran.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/contract/16.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Admin · Reset kata sandi",
+   "desc": "",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/contract/17.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Admin · Kata sandi sementara",
+   "desc": "Sistem membuat kata sandi sementara untuk diberikan ke pegawai.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/contract/18.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Admin · Menu akun",
+   "desc": "",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/contract/19.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Admin · Nonaktifkan akun",
+   "desc": "Wajib memilih alasan. Hanya akun nonaktif yang boleh dihapus.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/contract/20.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Admin · Riwayat perubahan",
+   "desc": "Semua perubahan kontrak dan akun tercatat.",
+   "kind": "shot"
+  }
+ ],
+ "pln": [
+  {
+   "src": "/projects/pln/00.webp",
+   "w": 960,
+   "h": 1280,
+   "title": "Tampilan awal: menulis skrip di kantor",
+   "desc": "Skrip Python dikerjakan di PLN ULP Karebosi.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/pln/01.webp",
+   "w": 1200,
+   "h": 2400,
+   "title": "Flowchart otomasi",
+   "desc": "Dari permintaan di spreadsheet sampai hasilnya terkirim ke grup WhatsApp.",
+   "kind": "flow"
+  },
+  {
+   "src": "/projects/pln/02.webp",
+   "w": 1200,
+   "h": 1600,
+   "title": "Hasil di grup WhatsApp",
+   "desc": "Data pelanggan dan token terkirim otomatis. Data pelanggan dan nomor HP disamarkan.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/pln/03.webp",
+   "w": 960,
+   "h": 1280,
+   "title": "Menguji skrip",
+   "desc": "",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/pln/04.webp",
+   "w": 960,
+   "h": 1280,
+   "title": "Menguji di komputer kantor",
+   "desc": "Skrip dijalankan di komputer yang terhubung ke AP2T.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/pln/05.webp",
+   "w": 1200,
+   "h": 1693,
+   "title": "Turun ke lapangan",
+   "desc": "Melihat langsung pekerjaan petugas meter yang memakai hasil otomasi ini.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/pln/06.webp",
+   "w": 960,
+   "h": 1280,
+   "title": "Kegiatan lapangan",
+   "desc": "",
+   "kind": "shot"
+  }
+ ]
+}

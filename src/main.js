@@ -4,6 +4,7 @@ import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { createScene } from './scene.js';
+import { initGallery } from './gallery.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -416,3 +417,9 @@ if (reduced) {
     intro();
   });
 }
+
+/* ---------- Galeri alur proyek ---------- */
+initGallery({
+  onOpen: () => { lenis?.stop(); if (!motionPaused) scene?.stop(); },
+  onClose: () => { lenis?.start(); if (!motionPaused) scene?.start(); },
+});

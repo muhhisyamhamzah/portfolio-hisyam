@@ -19,7 +19,7 @@ npm run preview   # cek hasil build di http://localhost:4173
 | Tombol email di bagian Kontak | `email@domainanda.com` (2 tempat: `href` dan teks) | email yang ingin dipakai untuk perekrut |
 | GitHub | `https://github.com/username` | profil GitHub kamu |
 | LinkedIn | `https://www.linkedin.com/in/username` | profil LinkedIn kamu |
-| CV (PDF) | `href="#"` | taruh file di `public/cv.pdf`, lalu ganti jadi `href="/cv.pdf"` |
+| CV (PDF) | disembunyikan (komentar di bagian Kontak) | taruh file di `public/cv.pdf`, lalu ganti jadi `href="/cv.pdf"` |
 | FAQ "Kapan bisa mulai bekerja?" | "selesai pertengahan Desember 2026" | sesuaikan kalau berbeda |
 
 Periksa juga apakah boleh menyebut nama aplikasi magang (Sistem Monitoring Petugas, Contract Management) dan
