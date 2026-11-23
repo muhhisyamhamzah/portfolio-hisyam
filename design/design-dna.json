@@ -1,0 +1,231 @@
+{
+  "meta": {
+    "name": "Monochrome Silk — Portfolio Hisyam",
+    "description": "Gaya diambil dari video referensi portofolio desainer (layar hitam, asap putih halus, tipografi besar). Dinaikkan menjadi lebih mewah: objek 3D krom cair, aksen champagne tipis, serif miring untuk penekanan.",
+    "source_references": [
+      "/Users/hisyam/Downloads/kurt_video_no_watermark.mp4 (12 frame, diukur 3 frame: 1.9s, 13.0s, 31.6s)"
+    ],
+    "created_at": "2026-11-23"
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "monochromatic",
+      "primary": { "hex": "#dddad5", "role": "Teks utama dan tombol isi (warm off-white, terukur dari frame 31.6s)" },
+      "secondary": { "hex": "#aaa5a0", "role": "Teks pendukung dan paragraf panjang (terukur dari frame 1.9s)" },
+      "accent": { "hex": "#cdb88f", "role": "Champagne: titik status, kata serif miring, garis progres. Dipakai sangat sedikit. Bukan hasil ukur — lihat composite_notes" },
+      "neutral": {
+        "scale": ["#dddad5", "#c3c1bd", "#aaa5a0", "#8e8b8b", "#6d6b68", "#4d4b4a", "#2a2826", "#181515", "#020101"],
+        "usage": "Terang ke gelap. #dddad5 untuk teks di atas latar #020101; #8e8b8b minimum untuk teks kecil (kontras 6.2:1); #6d6b68 hanya untuk border tombol/ikon (3.9:1); #2a2826 dan #181515 untuk garis dekoratif dan permukaan kartu."
+      },
+      "semantic": { "success": "#9fbf9a", "warning": "#cdb88f", "error": "#d08a7e", "info": "#9fb3c8" },
+      "surface": { "background": "#020101", "card": "#0b0a09", "elevated": "#141211" },
+      "contrast_strategy": "high contrast: teks terang di atas hitam pekat; hierarki lewat ukuran dan opasitas, bukan warna",
+      "measurement": { "tool": "scripts/measure-colors.mjs", "k": "default", "note": "Frame adalah rekaman HP dari layar monitor, jadi latar bisa sedikit lebih gelap dan teks sedikit lebih redup daripada aslinya." },
+      "measured_palette": [
+        { "hex": "#020101", "coverage": 0.9045, "role": "background" },
+        { "hex": "#2a2826", "coverage": 0.0222, "role": "unassigned" },
+        { "hex": "#aaa5a0", "coverage": 0.0207, "role": "text" },
+        { "hex": "#96928d", "coverage": 0.0198, "role": "unassigned" },
+        { "hex": "#4d4b4a", "coverage": 0.0182, "role": "unassigned" },
+        { "hex": "#6d6b68", "coverage": 0.0103, "role": "unassigned" },
+        { "hex": "#c3c1bd", "coverage": 0.0043, "role": "unassigned" }
+      ]
+    },
+    "typography": {
+      "type_scale": {
+        "display": { "size": "clamp(3.5rem, 11vw, 11rem)", "weight": "500", "line_height": "0.9", "tracking": "-0.055em" },
+        "heading_1": { "size": "clamp(2.5rem, 6vw, 5.5rem)", "weight": "500", "line_height": "0.98", "tracking": "-0.045em" },
+        "heading_2": { "size": "clamp(1.9rem, 3.6vw, 3.25rem)", "weight": "500", "line_height": "1.05", "tracking": "-0.035em" },
+        "heading_3": { "size": "1.5rem", "weight": "500", "line_height": "1.2", "tracking": "-0.02em" },
+        "body": { "size": "1.0625rem", "weight": "400", "line_height": "1.65", "tracking": "-0.005em" },
+        "body_small": { "size": "0.9375rem", "weight": "400", "line_height": "1.6", "tracking": "0" },
+        "caption": { "size": "0.8125rem", "weight": "400", "line_height": "1.5", "tracking": "0.01em" },
+        "overline": { "size": "0.75rem", "weight": "500", "line_height": "1.4", "tracking": "0.16em" }
+      },
+      "font_families": {
+        "heading": "'Geist', 'Inter', system-ui, sans-serif",
+        "body": "'Geist', 'Inter', system-ui, sans-serif",
+        "mono": "'Geist Mono', ui-monospace, monospace"
+      },
+      "font_style_notes": "Grotesk geometris rapat untuk judul (seperti referensi). Tambahan mewah: 'Instrument Serif' miring untuk satu-dua kata penekanan per judul."
+    },
+    "spacing": {
+      "base_unit": "8px",
+      "scale": ["4px", "8px", "12px", "16px", "24px", "32px", "48px", "64px", "96px", "128px", "192px"],
+      "content_density": "spacious",
+      "section_rhythm": "Jarak antarsection besar dan seragam (128–192px desktop, 96px HP); section penutup dan hero setinggi layar penuh."
+    },
+    "layout": {
+      "grid_system": "12 kolom",
+      "max_content_width": "1440px",
+      "columns": "12",
+      "gutter": "24px",
+      "breakpoints": { "sm": "640px", "md": "900px", "lg": "1200px" },
+      "alignment_tendency": "mixed: hero dan penutup di tengah, isi rata kiri asimetris"
+    },
+    "shape": {
+      "border_radius": { "small": "6px", "medium": "14px", "large": "28px", "pill": "999px" },
+      "border_usage": "subtle 1px",
+      "divider_style": "Garis 1px #2a2826 penuh lebar di antara baris daftar"
+    },
+    "elevation": {
+      "shadow_style": "none",
+      "levels": { "low": "none", "medium": "0 0 0 1px #2a2826", "high": "0 30px 80px -20px rgba(0,0,0,0.8)" },
+      "depth_cues": "overlapping layers, blur/glass pada navigasi, cahaya objek 3D"
+    },
+    "iconography": {
+      "style": "outline tipis",
+      "stroke_weight": "1.5px",
+      "size_scale": ["14px", "18px", "24px"],
+      "preferred_set": "SVG inline buatan sendiri (panah, titik)"
+    },
+    "motion": {
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "duration_scale": { "micro": "200ms", "normal": "600ms", "macro": "1200ms" },
+      "entrance_pattern": "Teks naik dari balik masker per baris/kata; kartu muncul bertahap",
+      "exit_pattern": "Tirai loader naik ke atas",
+      "philosophy": "cinematic"
+    },
+    "components": {
+      "button_style": "Pill: isi off-white dengan teks hitam (utama) atau outline 1px #6d6b68 (kedua); efek magnet mengikuti kursor",
+      "input_style": "Tidak ada form; kontak lewat tautan email",
+      "card_style": "Panel #0b0a09 radius 28px, border 1px #2a2826, visual abstrak di atas, miring 3D saat hover",
+      "navigation_pattern": "Bar atas tipis transparan dengan blur; logo kiri, tautan kanan, status 'Tersedia' pill",
+      "modal_style": "Tidak ada modal",
+      "list_style": "Baris penuh lebar dipisah garis 1px; FAQ akordeon",
+      "component_notes": "Referensi memakai tombol ghost pill kecil; di sini tombol lebih besar dan magnetis."
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": ["sinematik", "tenang", "eksklusif", "teknis", "percaya diri"],
+      "visual_metaphor": "Sutra asap dan logam cair di ruang gelap — sistem yang rapi di balik layar",
+      "era_influence": "Portofolio kreatif 2024–2026 (Framer/Awwwards)",
+      "genre": "luxury editorial + indie creative",
+      "personality_traits": ["tenang", "teliti", "berani tampil"],
+      "adjectives": ["gelap", "lembut", "tajam", "mahal"]
+    },
+    "visual_language": {
+      "complexity": "rich",
+      "ornamentation": "subtle accents",
+      "whitespace_usage": "sangat lapang; ruang kosong menjadi panggung objek 3D",
+      "visual_weight_distribution": "Berat di tipografi besar dan objek 3D tengah",
+      "focal_strategy": "progressive reveal",
+      "contrast_level": "tinggi",
+      "texture_usage": "Grain film halus di atas seluruh halaman"
+    },
+    "composition": {
+      "hierarchy_method": "scale contrast",
+      "balance_type": "asymmetric",
+      "flow_direction": "vertikal dengan satu bagian geser horizontal (proyek)",
+      "grouping_strategy": "Section bernomor dengan overline",
+      "negative_space_role": "Memberi ruang untuk objek 3D dan asap"
+    },
+    "imagery": {
+      "photo_treatment": "Tanpa foto; visual proyek berupa UI abstrak monokrom buatan HTML/CSS",
+      "illustration_style": "Diagram UI abstrak garis tipis",
+      "graphic_elements": "Asap shader, partikel debu, angka besar outline",
+      "pattern_usage": "Grain noise",
+      "image_shape": "Persegi panjang radius besar"
+    },
+    "interaction_feel": {
+      "feedback_style": "Kursor kustom membesar di elemen interaktif",
+      "hover_behavior": "Magnet pada tombol, tilt 3D pada kartu, garis bawah menyapu pada tautan",
+      "transition_personality": "smooth glide",
+      "loading_style": "Layar loader dengan hitungan 0–100 lalu tirai naik",
+      "microinteraction_density": "tinggi tapi halus"
+    },
+    "brand_voice_in_ui": {
+      "tone": "Lugas, hangat, percaya diri tanpa berlebihan",
+      "formality": "semi-formal",
+      "cta_style": "friendly invitation",
+      "empty_state_approach": "Tidak ada",
+      "error_tone": "Tidak ada"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "heavy-immersive",
+      "performance_tier": "heavy",
+      "fallback_strategy": "Tanpa WebGL atau prefers-reduced-motion: gradien CSS statis, animasi teks langsung tampil, objek 3D dirender satu frame tanpa loop",
+      "primary_technology": "WebGL/Three.js + GSAP"
+    },
+    "background_effects": {
+      "type": "generative-art",
+      "description": "Pita asap putih tipis yang mengalir pelan (domain-warped fbm), bereaksi pada posisi kursor",
+      "technology": "Three.js ShaderMaterial layar penuh",
+      "params": { "color_palette": ["#020101", "#dddad5"], "speed": "0.04", "density": "3 pita utama", "opacity": "0.55", "blend_mode": "additive" }
+    },
+    "particle_systems": {
+      "enabled": true,
+      "type": "floating-dots",
+      "description": "Debu cahaya yang melayang di sekitar objek 3D",
+      "technology": "Three.js Points",
+      "params": { "count": "1800 (900 di HP)", "shape": "lingkaran lembut", "size_range": "1–3px", "movement_pattern": "orbit pelan + naik turun", "color_behavior": "off-white dengan sedikit champagne", "interaction": "none", "spawn_area": "cangkang bola radius 2.2–6" }
+    },
+    "3d_elements": {
+      "enabled": true,
+      "type": "abstract-geometry",
+      "description": "Bola krom cair yang permukaannya bergelombang terus, bergerak mengikuti scroll",
+      "technology": "Three.js",
+      "params": {
+        "renderer": "WebGLRenderer, DPR maks 1.75, ACESFilmic",
+        "lighting": "RoomEnvironment (PMREM) + 2 directional light hangat",
+        "camera": "PerspectiveCamera fov 35, z 7",
+        "materials": "MeshPhysicalMaterial metalness 1, roughness 0.12, clearcoat 1, displacement noise via onBeforeCompile",
+        "geometry": "IcosahedronGeometry detail 64 (24 di HP)",
+        "post_processing": ["bloom"],
+        "interaction_model": "Miring mengikuti kursor; posisi, skala, dan rotasi diikat ke scroll"
+      }
+    },
+    "shader_effects": {
+      "enabled": true,
+      "type": "noise-distortion",
+      "description": "Asap latar dan permukaan bola cair",
+      "technology": "GLSL",
+      "params": { "uniforms": ["uTime", "uMouse", "uResolution", "uScroll"], "vertex_manipulation": "Displacement sepanjang normal dengan simplex noise + hitung ulang normal", "fragment_output": "Pita isoline fbm sebagai asap", "noise_type": "simplex + fbm", "distortion": "domain warp" }
+    },
+    "scroll_effects": {
+      "parallax": { "enabled": true, "layers": "3", "depth_range": "objek 3D, teks, latar asap", "speed_curve": "linear dengan scrub 1" },
+      "scroll_triggered_animations": { "enabled": true, "trigger_points": "top 80%", "animation_type": "clip-reveal", "scrub_behavior": "triggered untuk teks, scrubbed untuk objek 3D, paragraf tentang, dan galeri proyek" },
+      "scroll_morphing": { "enabled": true, "description": "Bola 3D berpindah posisi dan skala antar section, kembali ke tengah di penutup" }
+    },
+    "text_effects": {
+      "type": "split-letter-animate",
+      "description": "Judul naik per baris dari balik masker; paragraf tentang menyala kata demi kata saat discroll",
+      "technology": "GSAP SplitText",
+      "params": { "split_strategy": "by-line / by-word", "animation_per_unit": "yPercent 110 → 0", "stagger": "0.08", "effect_style": "mask reveal" }
+    },
+    "cursor_effects": {
+      "enabled": true,
+      "type": "custom-cursor",
+      "description": "Titik kecil + cincin yang mengikuti dengan jeda; cincin membesar di elemen interaktif",
+      "params": { "shape": "lingkaran", "size": "8px titik, 40px cincin", "blend_mode": "difference", "trail": "lerp 0.15", "interaction_zone": "a, button, [data-cursor]" }
+    },
+    "image_effects": {
+      "type": "parallax-tilt",
+      "description": "Kartu proyek miring 3D mengikuti kursor",
+      "technology": "GSAP",
+      "params": { "filter_pipeline": "none", "hover_transform": "rotateX/Y maks 6°", "reveal_animation": "clip-path inset", "distortion_type": "none" }
+    },
+    "glassmorphism_neumorphism": {
+      "enabled": true,
+      "style": "frosted-layers",
+      "params": { "blur_radius": "14px", "transparency": "0.55", "border_treatment": "1px rgba(221,218,213,0.08)", "shadow_type": "none", "light_source_angle": "atas" }
+    },
+    "canvas_drawings": {
+      "enabled": false,
+      "type": "none",
+      "description": "Tidak dipakai; semua lewat WebGL",
+      "technology": "none",
+      "params": { "draw_method": "none", "animation_loop": "none", "color_scheme": "none", "responsiveness": "none", "interaction": "none" }
+    },
+    "svg_animations": {
+      "enabled": true,
+      "type": "path-draw",
+      "description": "Garis timeline pengalaman tergambar saat discroll",
+      "params": { "animation_method": "GSAP scaleY scrub", "path_morphing": "none", "stroke_animation": "garis 1px tumbuh", "filter_effects": "none" }
+    },
+    "composite_notes": "Lapisan dari belakang: asap shader → bola krom + partikel (satu kanvas tetap di belakang halaman) → konten HTML → grain → kursor. Referensi aslinya hanya punya asap dan galeri; bola 3D, partikel, grain, kursor kustom, dan aksen champagne adalah tambahan supaya lebih mewah. Aksen #cdb88f sengaja tidak memakai hasil ukur (#2f221d adalah pantulan layar di video, bukan warna desain). Frame video direkam dari layar monitor, jadi warna terukur sedikit bergeser."
+  }
+}

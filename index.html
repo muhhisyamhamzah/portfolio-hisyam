@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hisyam Hamzah — Backend & Fullstack Engineer</title>
+  <meta name="description" content="Portofolio Muhammad Hisyam Hamzah, mahasiswa Teknik Informatika IT-PLN. Backend dan fullstack: aplikasi internal, sistem keuangan, dan computer vision." />
+  <meta property="og:title" content="Hisyam Hamzah — Backend & Fullstack Engineer" />
+  <meta property="og:description" content="Membangun sistem yang tetap benar saat dipakai sungguhan." />
+  <meta name="theme-color" content="#020101" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23020101'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23dddad5'%3Eh%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body class="is-loading">
+  <a class="skip" href="#main">Lewati ke konten</a>
+
+  <!-- Loader -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <span class="loader__mark">h<em>h</em></span>
+      <span class="loader__count"><span data-count>000</span></span>
+    </div>
+    <div class="loader__bar"><span></span></div>
+  </div>
+
+  <!-- 3D layer -->
+  <canvas class="webgl" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><span class="cursor__label"></span></span></div>
+
+  <!-- Nav -->
+  <header class="nav">
+    <a href="#top" class="nav__logo" data-cursor aria-label="Ke atas">h<em>h</em>.</a>
+    <nav class="nav__links" aria-label="Utama">
+      <a href="#tentang" data-cursor>Tentang</a>
+      <a href="#proyek" data-cursor>Proyek</a>
+      <a href="#keahlian" data-cursor>Keahlian</a>
+      <a href="#pengalaman" data-cursor>Pengalaman</a>
+      <a href="#kontak" data-cursor>Kontak</a>
+    </nav>
+    <a href="#kontak" class="nav__status" data-cursor><span class="pulse"></span>Terbuka untuk peluang</a>
+    <button class="nav__menu" aria-expanded="false" aria-controls="mobile-menu" data-cursor>Menu</button>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="#tentang">Tentang</a><a href="#proyek">Proyek</a><a href="#keahlian">Keahlian</a><a href="#pengalaman">Pengalaman</a><a href="#kontak">Kontak</a>
+  </div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top" data-scene="hero">
+      <p class="hero__over overline reveal-fade"><span class="dot"></span>Backend &amp; Fullstack Engineer — Jakarta</p>
+      <h1 class="hero__title" translate="no">
+        <span class="line" data-split>Hisyam</span>
+        <span class="line line--right" data-split>Hamzah<em class="serif">.</em></span>
+      </h1>
+      <div class="hero__bottom">
+        <p class="hero__lead reveal-fade">Saya membangun sistem yang <em class="serif">tetap benar</em> saat dipakai sungguhan, dari aplikasi internal kantor sampai ledger keuangan.</p>
+        <div class="hero__ctas reveal-fade">
+          <a class="btn btn--solid magnetic" href="#proyek" data-cursor="Lihat"><span>Lihat Proyek</span></a>
+          <a class="btn btn--ghost magnetic" href="#kontak" data-cursor><span>Hubungi Saya</span></a>
+        </div>
+      </div>
+      <div class="hero__meta">
+        <span class="mono">Scroll untuk menjelajah</span>
+        <span class="scroll-line"><span></span></span>
+        <span class="mono"><span data-clock>--:--</span> WIB</span>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="marquee" aria-label="Bidang">
+      <div class="marquee__track" data-marquee>
+        <span>Backend Engineering</span><i aria-hidden="true">✦</i><span class="serif">Fullstack</span><i aria-hidden="true">✦</i><span>Sistem Keuangan</span><i aria-hidden="true">✦</i><span class="serif">Computer Vision</span><i aria-hidden="true">✦</i><span>Aplikasi Internal</span><i aria-hidden="true">✦</i>
+        <span aria-hidden="true">Backend Engineering</span><i aria-hidden="true">✦</i><span class="serif" aria-hidden="true">Fullstack</span><i aria-hidden="true">✦</i><span aria-hidden="true">Sistem Keuangan</span><i aria-hidden="true">✦</i><span class="serif" aria-hidden="true">Computer Vision</span><i aria-hidden="true">✦</i><span aria-hidden="true">Aplikasi Internal</span><i aria-hidden="true">✦</i>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about section" id="tentang" data-scene="about">
+      <div class="section__head">
+        <h2 class="overline">01 — Tentang</h2>
+      </div>
+      <p class="about__statement" data-words>
+        Saya Hisyam, mahasiswa tingkat akhir Teknik Informatika di IT-PLN. Fullstack sudah biasa; yang saya kejar adalah bagian yang jarang dibereskan: data yang tidak boleh selisih, proses yang tidak boleh jalan dua kali, dan aplikasi yang tetap jelas saat dipakai orang sungguhan setiap hari.
+      </p>
+      <div class="stats">
+        <div class="stat reveal-up"><span class="stat__num" data-counter="2">0</span><span class="stat__label">aplikasi internal dibangun saat magang di Badan Bank Tanah</span></div>
+        <div class="stat reveal-up"><span class="stat__num" data-counter="4">0</span><span class="stat__label">proyek utama: web internal, ledger keuangan, dan computer vision</span></div>
+        <div class="stat reveal-up"><span class="stat__num" data-counter="2">0</span><span class="stat__label">framework backend: FastAPI (Python) dan Spring Boot (Java)</span></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS (horizontal) -->
+    <section class="projects" id="proyek" data-scene="projects">
+      <div class="projects__pin">
+        <div class="projects__head">
+          <span class="overline">02 — Proyek Pilihan</span>
+          <h2 class="h1"><span data-split>Karya yang</span> <span data-split><em class="serif">dipakai</em>, bukan dipajang.</span></h2>
+          <p class="projects__hint mono">Geser dengan scroll →</p>
+        </div>
+        <div class="projects__track">
+          <!-- 1 -->
+          <article class="card" data-tilt>
+            <div class="card__visual viz-dash" aria-hidden="true">
+              <div class="viz-dash__side"><i></i><i></i><i></i><i></i></div>
+              <div class="viz-dash__main">
+                <div class="viz-dash__kpis"><b></b><b></b><b></b></div>
+                <div class="viz-dash__bars"><s style="--h:40%"></s><s style="--h:65%"></s><s style="--h:52%"></s><s style="--h:80%"></s><s style="--h:58%"></s><s style="--h:92%"></s><s style="--h:70%"></s></div>
+                <div class="viz-dash__rows"><u></u><u></u><u></u></div>
+              </div>
+            </div>
+            <div class="card__body">
+              <div class="card__top"><span class="card__num">01</span><span class="tag">Magang · 2026</span></div>
+              <h3>Sistem Monitoring Petugas</h3>
+              <p>Web internal Badan Bank Tanah untuk memantau logbook harian, laporan kendala, dan lembur petugas Security, Office Boy, Cleaning Service, Messenger, dan Driver. Login JWT dengan peran berbeda.</p>
+              <ul class="chips" translate="no"><li>React 18</li><li>TypeScript</li><li>FastAPI</li><li>PostgreSQL</li><li>Alembic</li><li>JWT</li></ul>
+            </div>
+          </article>
+          <!-- 2 -->
+          <article class="card" data-tilt>
+            <div class="card__visual viz-contract" aria-hidden="true">
+              <div class="viz-contract__line"></div>
+              <div class="viz-contract__pts">
+                <span><em>3 bln</em></span><span><em>2 bln</em></span><span class="hot"><em>1 bln</em></span><span class="end"><em>Akhir PKS</em></span>
+              </div>
+              <div class="viz-contract__docs"><b>PKS</b><b>Adendum 1</b><b>Adendum 2</b></div>
+            </div>
+            <div class="card__body">
+              <div class="card__top"><span class="card__num">02</span><span class="tag">Magang · 2026</span></div>
+              <h3>Contract Management</h3>
+              <p>Pengganti rekap Excel untuk kontrak (PKS). Status dihitung otomatis dari tanggal akhir, pengingat bertahap 3, 2, 1 bulan, perpanjangan dicatat sebagai adendum, dan setiap perubahan punya jejak siapa dan kapan.</p>
+              <ul class="chips" translate="no"><li>React 19</li><li>TypeScript</li><li>Tailwind v4</li><li>Riwayat perubahan</li><li>Manajemen akun</li></ul>
+            </div>
+          </article>
+          <!-- 3 -->
+          <article class="card" data-tilt>
+            <div class="card__visual viz-ledger" aria-hidden="true">
+              <div class="viz-ledger__row head"><span>Akun</span><span>Debit</span><span>Kredit</span></div>
+              <div class="viz-ledger__row"><span>Rekening A</span><span>500.000</span><span>—</span></div>
+              <div class="viz-ledger__row"><span>Rekening B</span><span>—</span><span>500.000</span></div>
+              <div class="viz-ledger__sum"><span>Seimbang</span><span class="ok">Δ 0</span></div>
+              <div class="viz-ledger__key mono" translate="no">Idempotency-Key: 7f3c…a91e</div>
+            </div>
+            <div class="card__body">
+              <div class="card__top"><span class="card__num">03</span><span class="tag tag--live">Sedang dibangun</span></div>
+              <h3>Mini Core Banking</h3>
+              <p>Layanan transfer dengan ledger double-entry yang harus selalu seimbang, aman dari transfer ganda (idempotency) dan dari transfer yang berjalan bersamaan. Setiap klaim dibuktikan lewat tes.</p>
+              <ul class="chips" translate="no"><li>Java 21</li><li>Spring Boot 3.5</li><li>PostgreSQL 16</li><li>Flyway</li><li>Testcontainers</li></ul>
+            </div>
+          </article>
+          <!-- 4 -->
+          <article class="card" data-tilt>
+            <div class="card__visual viz-face" aria-hidden="true">
+              <div class="viz-face__frame">
+                <div class="viz-face__box"><span class="mono">senang 0.91</span></div>
+                <svg viewBox="0 0 100 100" class="viz-face__svg"><circle cx="50" cy="46" r="26"/><circle cx="41" cy="42" r="2.6"/><circle cx="59" cy="42" r="2.6"/><path d="M39 55 Q50 65 61 55"/></svg>
+              </div>
+              <div class="viz-face__bars mono">
+                <span style="--w:91%">senang</span><span style="--w:5%">netral</span><span style="--w:3%">kaget</span>
+              </div>
+            </div>
+            <div class="card__body">
+              <div class="card__top"><span class="card__num">04</span><span class="tag tag--live">Skripsi</span></div>
+              <h3>Pengenalan Ekspresi Wajah</h3>
+              <p>Riset skripsi: mengenali ekspresi wajah dengan YOLO11 di perangkat edge, lalu menguji ketahanannya terhadap variasi lingkungan seperti cahaya dan sudut kamera.</p>
+              <ul class="chips" translate="no"><li>YOLO11</li><li>Python</li><li>Edge device</li><li>Computer vision</li></ul>
+            </div>
+          </article>
+          <div class="card card--end">
+            <p class="h2">Proyek berikutnya<br /><em class="serif">mungkin milik Anda.</em></p>
+            <a href="#kontak" class="btn btn--solid magnetic" data-cursor><span>Mari bicara</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="skills section" id="keahlian" data-scene="skills">
+      <div class="section__head">
+        <span class="overline">03 — Keahlian</span>
+        <h2 class="h1"><span data-split>Alat yang saya</span> <span data-split><em class="serif">pakai setiap hari.</em></span></h2>
+      </div>
+      <div class="skills__grid">
+        <div class="skill reveal-up">
+          <span class="skill__idx mono">/ backend</span>
+          <h3>Backend &amp; Data</h3>
+          <p>API yang jelas kontraknya, skema yang dimigrasi rapi, dan data yang konsisten.</p>
+          <ul class="chips" translate="no"><li>Python · FastAPI</li><li>Java · Spring Boot</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Alembic · Flyway</li><li>JWT</li></ul>
+        </div>
+        <div class="skill reveal-up">
+          <span class="skill__idx mono">/ frontend</span>
+          <h3>Frontend</h3>
+          <p>Antarmuka yang responsif dan mudah dipakai orang non-teknis di kantor.</p>
+          <ul class="chips" translate="no"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Vite</li><li>React Router</li></ul>
+        </div>
+        <div class="skill reveal-up">
+          <span class="skill__idx mono">/ ai</span>
+          <h3>AI &amp; Computer Vision</h3>
+          <p>Melatih dan menguji model deteksi, lalu menjalankannya di perangkat terbatas.</p>
+          <ul class="chips" translate="no"><li>YOLO11</li><li>Python</li><li>Jupyter</li><li>Evaluasi model</li></ul>
+        </div>
+        <div class="skill reveal-up">
+          <span class="skill__idx mono">/ cara kerja</span>
+          <h3>Rekayasa</h3>
+          <p>Tes sebagai bukti, dokumentasi sebagai serah terima, Git sebagai riwayat.</p>
+          <ul class="chips" translate="no"><li>Git &amp; GitHub</li><li>Integration test</li><li>Desain API</li><li>Dokumentasi teknis</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process section" data-scene="process">
+      <div class="section__head">
+        <span class="overline">04 — Cara Saya Bekerja</span>
+        <h2 class="h1"><span data-split>Dari masalah</span> <span data-split>ke sistem yang <em class="serif">bisa dipercaya.</em></span></h2>
+      </div>
+      <ol class="process__list">
+        <li class="step reveal-up"><span class="step__n">01</span><div><h3>Pahami masalahnya</h3><p>Bicara dengan pengguna, cari cara kerja lama (sering Excel), dan sepakati ukuran berhasil sebelum menulis kode.</p></div></li>
+        <li class="step reveal-up"><span class="step__n">02</span><div><h3>Rancang data &amp; API</h3><p>Skema, aturan bisnis, dan kontrak API ditulis dulu, supaya frontend dan backend bergerak bersama.</p></div></li>
+        <li class="step reveal-up"><span class="step__n">03</span><div><h3>Bangun &amp; buktikan</h3><p>Dikerjakan bertahap. Setiap tahap berakhir dengan build lulus, tes lulus, dan perubahan ter-commit.</p></div></li>
+        <li class="step reveal-up"><span class="step__n">04</span><div><h3>Serahkan dengan rapi</h3><p>README, panduan pasang, dan catatan keputusan, supaya orang berikutnya bisa melanjutkan tanpa menebak.</p></div></li>
+      </ol>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="exp section" id="pengalaman" data-scene="exp">
+      <div class="section__head">
+        <span class="overline">05 — Pengalaman</span>
+        <h2 class="h1"><span data-split>Jejak <em class="serif">sejauh ini.</em></span></h2>
+      </div>
+      <div class="timeline">
+        <span class="timeline__line"><span></span></span>
+        <div class="tl reveal-up">
+          <span class="tl__date mono">Sep — Des 2026</span>
+          <div><h3>Magang · Badan Bank Tanah</h3><p>Membangun dua aplikasi web internal dari kebutuhan sampai siap dipakai: Sistem Monitoring Petugas dan Contract Management.</p></div>
+        </div>
+        <div class="tl reveal-up">
+          <span class="tl__date mono">2026 — sekarang</span>
+          <div><h3>Proyek pribadi · Mini Core Banking</h3><p>Belajar masalah backend di sistem keuangan: ledger double-entry, idempotency, dan transfer bersamaan.</p></div>
+        </div>
+        <div class="tl reveal-up">
+          <span class="tl__date mono">2023 — sekarang</span>
+          <div><h3>S1 Teknik Informatika · IT-PLN</h3><p>Institut Teknologi PLN, Jakarta. Skripsi tentang pengenalan ekspresi wajah dengan YOLO11 di perangkat edge.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq section" data-scene="faq">
+      <div class="faq__grid">
+        <div class="section__head">
+          <span class="overline">06 — Tanya Jawab</span>
+          <h2 class="h1"><span data-split>Yang sering <em class="serif">ditanyakan.</em></span></h2>
+          <a href="#kontak" class="btn btn--ghost magnetic" data-cursor><span>Tanya langsung</span></a>
+        </div>
+        <div class="faq__list">
+          <details class="qa reveal-up"><summary data-cursor>Posisi apa yang sedang Anda cari?<i></i></summary><div class="qa__a"><p>Backend Engineer atau Fullstack Engineer, terutama di bank, fintech, atau instansi yang mengelola data penting.</p></div></details>
+          <details class="qa reveal-up"><summary data-cursor>Stack apa yang paling Anda kuasai?<i></i></summary><div class="qa__a"><p>Python dengan FastAPI dan PostgreSQL untuk backend, React dengan TypeScript untuk frontend. Saat ini sedang memperdalam Java dan Spring Boot.</p></div></details>
+          <details class="qa reveal-up"><summary data-cursor>Apa bedanya Anda dengan fullstack lain?<i></i></summary><div class="qa__a"><p>Saya fokus pada hal yang muncul setelah aplikasi dipakai: saldo yang tidak boleh selisih, proses yang tidak boleh terjadi dua kali, dan jejak perubahan yang jelas.</p></div></details>
+          <details class="qa reveal-up"><summary data-cursor>Apakah kodenya bisa dilihat?<i></i></summary><div class="qa__a"><p>Proyek pribadi ada di GitHub. Aplikasi magang milik instansi, jadi yang bisa saya tunjukkan adalah penjelasan dan alur kerjanya.</p></div></details>
+          <details class="qa reveal-up"><summary data-cursor>Kapan bisa mulai bekerja?<i></i></summary><div class="qa__a"><p>Magang saya selesai pertengahan Desember 2026. Silakan hubungi saya untuk membicarakan waktunya.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="kontak" data-scene="contact">
+      <span class="overline reveal-fade"><span class="dot"></span>Terbuka untuk peluang</span>
+      <h2 class="contact__title"><span data-split>Mari bangun</span> <span data-split>sesuatu yang</span> <span data-split><em class="serif">tetap benar.</em></span></h2>
+      <a class="btn btn--solid btn--xl magnetic" href="mailto:email@domainanda.com" data-cursor="Kirim"><span>email@domainanda.com</span></a>
+      <ul class="socials">
+        <li><a href="https://github.com/username" target="_blank" rel="noopener" data-cursor>GitHub ↗</a></li>
+        <li><a href="https://www.linkedin.com/in/username" target="_blank" rel="noopener" data-cursor>LinkedIn ↗</a></li>
+        <li><a href="#" data-cursor>CV (PDF) ↗</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span translate="no">© 2026 Muhammad Hisyam Hamzah</span>
+    <span class="mono">Dibuat dengan Three.js &amp; GSAP</span>
+    <button class="motion-toggle" type="button" aria-pressed="false" data-cursor>Jeda animasi</button>
+    <a href="#top" data-cursor>Kembali ke atas ↑</a>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
