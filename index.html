@@ -43,17 +43,17 @@
   <header class="nav">
     <a href="#top" class="nav__logo" data-cursor aria-label="Ke atas">h<em>h</em>.</a>
     <nav class="nav__links" aria-label="Utama">
-      <a href="#tentang" data-cursor>Tentang</a>
       <a href="#proyek" data-cursor>Proyek</a>
+      <a href="#tentang" data-cursor>Tentang</a>
       <a href="#keahlian" data-cursor>Keahlian</a>
       <a href="#pengalaman" data-cursor>Pengalaman</a>
       <a href="#kontak" data-cursor>Kontak</a>
     </nav>
-    <a href="#kontak" class="nav__status" data-cursor><span class="pulse"></span>Terbuka untuk peluang</a>
+    <a href="/CV-Muh-Hisyam-Hamzah.pdf" class="nav__status" target="_blank" rel="noopener" data-cursor>Lihat CV <span aria-hidden="true">↗</span></a>
     <button class="nav__menu" aria-expanded="false" aria-controls="mobile-menu" data-cursor>Menu</button>
   </header>
   <div class="mobile-menu" id="mobile-menu" hidden>
-    <a href="#tentang">Tentang</a><a href="#proyek">Proyek</a><a href="#keahlian">Keahlian</a><a href="#pengalaman">Pengalaman</a><a href="#kontak">Kontak</a>
+    <a href="#proyek">Proyek</a><a href="#tentang">Tentang</a><a href="#keahlian">Keahlian</a><a href="#pengalaman">Pengalaman</a><a href="#kontak">Kontak</a><a href="/CV-Muh-Hisyam-Hamzah.pdf" target="_blank" rel="noopener">CV ↗</a>
   </div>
 
   <main id="main">
@@ -65,10 +65,13 @@
         <span class="line line--right" data-split>Hamzah<em class="serif">.</em></span>
       </h1>
       <div class="hero__bottom">
-        <p class="hero__lead reveal-fade">Saya membangun aplikasi yang <em class="serif">bisa diandalkan</em>, dari sistem internal kantor dan otomasi pekerjaan rutin sampai pencatatan keuangan.</p>
+        <div class="hero__intro reveal-fade">
+          <p class="hero__lead">Saya membangun aplikasi yang <em class="serif">bisa diandalkan</em>, dari sistem internal kantor dan otomasi pekerjaan rutin sampai pencatatan keuangan.</p>
+          <p class="hero__proof">Magang fullstack di Badan Bank Tanah · 2 aplikasi internal · Siap kerja setelah pertengahan Desember 2026</p>
+        </div>
         <div class="hero__ctas reveal-fade">
           <a class="btn btn--solid magnetic" href="#proyek" data-cursor="Lihat"><span>Lihat Proyek</span></a>
-          <a class="btn btn--ghost magnetic" href="#kontak" data-cursor><span>Hubungi Saya</span></a>
+          <a class="btn btn--ghost magnetic" href="/CV-Muh-Hisyam-Hamzah.pdf" target="_blank" rel="noopener" data-cursor="Buka"><span>Lihat CV ↗</span></a>
         </div>
       </div>
       <div class="hero__meta">
@@ -86,26 +89,11 @@
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section class="about section" id="tentang" data-scene="about">
-      <div class="section__head">
-        <h2 class="overline">01 — Tentang</h2>
-      </div>
-      <p class="about__statement" data-words>
-        Saya Hisyam, mahasiswa tingkat akhir Teknik Informatika IT-PLN. Saya mengerjakan UI/UX, frontend, dan backend, dengan perhatian pada hal yang sering terlewat: data yang harus akurat, proses yang tidak boleh berjalan dua kali, dan tampilan yang tetap mudah dipahami pemakainya setiap hari.
-      </p>
-      <div class="stats">
-        <div class="stat reveal-up"><span class="stat__num" data-counter="2">0</span><span class="stat__label">aplikasi web internal yang saya bangun saat magang di Badan Bank Tanah</span></div>
-        <div class="stat reveal-up"><span class="stat__num" data-counter="5">0</span><span class="stat__label">proyek utama, dari web internal dan otomasi sampai sistem keuangan dan computer vision</span></div>
-        <div class="stat reveal-up"><span class="stat__num" data-counter="2">0</span><span class="stat__label">framework backend: FastAPI (Python) yang saya pakai saat magang, dan Spring Boot (Java) yang sedang saya dalami</span></div>
-      </div>
-    </section>
-
     <!-- PROJECTS (horizontal) -->
     <section class="projects" id="proyek" data-scene="projects">
       <div class="projects__pin">
         <div class="projects__head">
-          <span class="overline">02 — Proyek Pilihan</span>
+          <span class="overline">01 — Proyek Pilihan</span>
           <h2 class="h1"><span data-split>Karya yang</span> <span data-split><em class="serif">dipakai</em>, bukan dipajang.</span></h2>
           <div class="projects__meta" aria-hidden="true"><span class="projects__count mono"><b>01</b> / 05</span><span class="projects__bar"><span></span></span><span class="projects__hint mono">Geser dengan scroll →</span></div>
         </div>
@@ -185,6 +173,21 @@
       </div>
     </section>
 
+    <!-- ABOUT -->
+    <section class="about section" id="tentang" data-scene="about">
+      <div class="section__head">
+        <h2 class="overline">02 — Tentang</h2>
+      </div>
+      <p class="about__statement" data-words>
+        Saya Hisyam, mahasiswa tingkat akhir Teknik Informatika IT-PLN. Saya mengerjakan UI/UX, frontend, dan backend, dengan perhatian pada hal yang sering terlewat: data yang harus akurat, proses yang tidak boleh berjalan dua kali, dan tampilan yang tetap mudah dipahami pemakainya setiap hari.
+      </p>
+      <div class="stats">
+        <div class="stat reveal-up"><span class="stat__num" data-counter="2">0</span><span class="stat__label">aplikasi web internal yang saya bangun saat magang di Badan Bank Tanah</span></div>
+        <div class="stat reveal-up"><span class="stat__num" data-counter="5">0</span><span class="stat__label">proyek utama, dari web internal dan otomasi sampai sistem keuangan dan computer vision</span></div>
+        <div class="stat reveal-up"><span class="stat__num" data-counter="2">0</span><span class="stat__label">framework backend: FastAPI (Python) yang saya pakai saat magang, dan Spring Boot (Java) yang sedang saya dalami</span></div>
+      </div>
+    </section>
+
     <!-- SKILLS -->
     <section class="skills section" id="keahlian" data-scene="skills">
       <div class="section__head">
@@ -255,15 +258,20 @@
           <li class="cert reveal-up"><span class="cert__year mono">2025–26</span><div><h4>Kepala Biro Ekonomi Kreatif &amp; Inventaris</h4><p>HIMAKA IT-PLN · sponsorship, merchandise, dan aset himpunan</p></div></li>
           <li class="cert reveal-up"><span class="cert__year mono">2026</span><div><h4>Mentor · PELITA BPH HIMAKA</h4><p>Membimbing anggota magang BPH tentang Biro Ekonomi Kreatif &amp; Inventaris · Apr–Sep 2026</p></div></li>
           <li class="cert reveal-up"><span class="cert__year mono">2026</span><div><h4>Koordinator Ticketing &amp; Gate · Pensi SMANSA 2026</h4><p>Validasi tiket berbasis aplikasi hingga 13.000 pengunjung dan pengaturan antrean masuk</p></div></li>
-          <li class="cert reveal-up"><span class="cert__year mono">2026</span><div><h4>Webinar · Hacking in Silence: Unveiling SQL Injection</h4><p>Merdeka Siber · keamanan aplikasi web, 29 November 2026</p></div></li>
-          <li class="cert reveal-up"><span class="cert__year mono">2026</span><div><h4>Magang 1 Bulan PLN Group</h4><p>Institut Teknologi PLN · 2–27 Februari 2026</p></div></li>
-          <li class="cert reveal-up"><span class="cert__year mono">2026</span><div><h4>Koordinator Divisi Kesehatan · LDKM 2026</h4><p>Latihan Dasar Kepemimpinan Mahasiswa, IT-PLN · 28–30 Juli 2026</p></div></li>
           <li class="cert reveal-up"><span class="cert__year mono">2025</span><div><h4>Mentor Mobile · LKMM X Energize 2024</h4><p>Mendampingi 3 kelompok besar, total 150 peserta pelatihan kepemimpinan</p></div></li>
-          <li class="cert reveal-up"><span class="cert__year mono">2024</span><div><h4>Staf Acara · Funtastic 2024</h4><p>Himpunan Mahasiswa Teknik Informatika (HIMAKA) IT-PLN</p></div></li>
-          <li class="cert reveal-up"><span class="cert__year mono">2024</span><div><h4>Peserta · LDKM 2024</h4><p>Fakultas Telematika Energi, IT-PLN</p></div></li>
-          <li class="cert reveal-up"><span class="cert__year mono">2023</span><div><h4>Peserta · Karisma Renaisans 2023</h4><p>BEM Institut Teknologi PLN · September 2023</p></div></li>
-          <li class="cert reveal-up"><span class="cert__year mono">2023</span><div><h4>Koordinator Divisi Ticketing · Pensi SMANSA 2023</h4><p>Konser “Connecting People”, SMA Negeri 1 Makassar · 7.000 tiket fisik, laporan penjualan harian dari setiap panitia</p></div></li>
         </ul>
+        <details class="certs__more">
+          <summary data-cursor>Lihat semua sertifikat &amp; organisasi <span class="mono">+7</span></summary>
+          <ul class="certs__list">
+            <li class="cert"><span class="cert__year mono">2026</span><div><h4>Webinar · Hacking in Silence: Unveiling SQL Injection</h4><p>Merdeka Siber · keamanan aplikasi web, 29 November 2026</p></div></li>
+            <li class="cert"><span class="cert__year mono">2026</span><div><h4>Magang 1 Bulan PLN Group</h4><p>Institut Teknologi PLN · 2–27 Februari 2026</p></div></li>
+            <li class="cert"><span class="cert__year mono">2026</span><div><h4>Koordinator Divisi Kesehatan · LDKM 2026</h4><p>Latihan Dasar Kepemimpinan Mahasiswa, IT-PLN · 28–30 Juli 2026</p></div></li>
+            <li class="cert"><span class="cert__year mono">2024</span><div><h4>Staf Acara · Funtastic 2024</h4><p>Himpunan Mahasiswa Teknik Informatika (HIMAKA) IT-PLN</p></div></li>
+            <li class="cert"><span class="cert__year mono">2024</span><div><h4>Peserta · LDKM 2024</h4><p>Fakultas Telematika Energi, IT-PLN</p></div></li>
+            <li class="cert"><span class="cert__year mono">2023</span><div><h4>Peserta · Karisma Renaisans 2023</h4><p>BEM Institut Teknologi PLN · September 2023</p></div></li>
+            <li class="cert"><span class="cert__year mono">2023</span><div><h4>Koordinator Divisi Ticketing · Pensi SMANSA 2023</h4><p>Konser “Connecting People”, SMA Negeri 1 Makassar · 7.000 tiket fisik, laporan penjualan harian dari setiap panitia</p></div></li>
+          </ul>
+        </details>
       </div>
     </section>
 
@@ -277,6 +285,7 @@
         <li><a href="https://github.com/muhhisyamhamzah" target="_blank" rel="noopener" data-cursor>GitHub ↗</a></li>
         <li><a href="https://www.linkedin.com/in/muh-hisyam-hamzah-97a90a292/" target="_blank" rel="noopener" data-cursor>LinkedIn ↗</a></li>
         <li><a href="/CV-Muh-Hisyam-Hamzah.pdf" target="_blank" rel="noopener" data-cursor>CV (PDF) ↗</a></li>
+        <li><button class="copy-email" type="button" data-copy="hisymhamzah27@gmail.com" data-cursor>Salin email</button></li>
       </ul>
     </section>
   </main>

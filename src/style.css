@@ -120,8 +120,6 @@ main, .footer { position: relative; z-index: 2; }
 .nav__links a:hover, .nav__links a.is-active { color: var(--fg); background: color-mix(in srgb, var(--fg) 6%, transparent); }
 .nav__status { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; font-size: 0.875rem; border-radius: var(--r-pill); background: var(--fg); color: var(--bg); font-weight: 500; transition: background-color .3s; }
 .nav__status:hover { background: var(--accent); }
-.nav__status .pulse { box-shadow: none; background: var(--accent-deep); }
-.nav__status .pulse::after { border-color: var(--accent-deep); }
 .nav__menu { display: none; min-height: 44px; background: var(--fg); color: var(--bg); border: 0; padding: 10px 18px; border-radius: var(--r-pill); font: 500 0.875rem var(--font); }
 .mobile-menu { position: fixed; inset: 0; z-index: 55; overscroll-behavior: contain; overflow-y: auto; background: var(--bg); display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: var(--pad); }
 .mobile-menu[hidden] { display: none; }
@@ -155,15 +153,20 @@ main, .footer { position: relative; z-index: 2; }
 .line-mask { overflow: clip; display: block; padding-bottom: 0.06em; margin-bottom: -0.06em; }
 
 /* Hero */
-.hero { position: relative; min-height: 100svh; padding: 140px var(--pad) 40px; display: flex; flex-direction: column; justify-content: center; max-width: 1600px; margin: 0 auto; }
+.hero { position: relative; min-height: 100svh; padding: 116px var(--pad) 88px; display: flex; flex-direction: column; justify-content: center; max-width: 1600px; margin: 0 auto; }
 .hero__over { margin-bottom: 28px; }
 .hero__title { font-size: clamp(4.25rem, 15.5vw, 15rem); line-height: 0.86; letter-spacing: -0.065em; font-weight: 500; display: flex; flex-direction: column; }
 .hero__title .line { display: block; }
 .hero__title .line--right { align-self: flex-end; padding-right: 2vw; }
 .hero__title .serif { color: var(--accent); letter-spacing: 0; }
-.hero__bottom { margin-top: clamp(32px, 5vw, 64px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; }
+.hero__bottom { margin-top: clamp(28px, 3.5vw, 44px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; }
 .hero__lead { max-width: 30ch; font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.4; color: var(--fg-2); letter-spacing: -0.015em; }
 .hero__lead .serif { color: var(--fg); font-size: 1.12em; }
+.hero__intro { position: relative; display: flex; flex-direction: column; gap: 14px; }
+/* Redam asap 3D tepat di belakang teks pembuka, bukan di seluruh hero */
+.hero__intro::before { content: ''; position: absolute; inset: -40px -56px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 78%, transparent), transparent); }
+/* Bukti singkat untuk pembaca yang hanya sekilas: tempat magang, hasil, ketersediaan */
+.hero__proof { max-width: 44ch; font-size: 0.9375rem; line-height: 1.5; color: var(--fg-2); }
 .hero__ctas { display: flex; gap: 12px; flex-wrap: wrap; }
 .hero__meta { position: absolute; left: var(--pad); right: var(--pad); bottom: max(28px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 16px; }
 .scroll-line { flex: 1; height: 1px; background: var(--line); overflow: hidden; }
@@ -267,7 +270,15 @@ main, .footer { position: relative; z-index: 2; }
 @media (max-width: 700px) { .tl { grid-template-columns: 1fr; gap: 8px; } }
 .certs { margin-top: clamp(56px, 8vw, 96px); }
 .certs__title { margin-bottom: 20px; }
-.certs__list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); padding: 1px 0 0 1px; }
+.certs__more { margin-top: 16px; }
+.certs__more summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--fg-2); cursor: pointer; list-style: none; transition: color .3s; }
+.certs__more summary::-webkit-details-marker { display: none; }
+.certs__more summary::after { content: '+'; font-family: var(--mono); transition: transform .4s var(--ease); }
+.certs__more[open] summary::after { transform: rotate(45deg); }
+.certs__more summary:hover { color: var(--fg); }
+.certs__more summary .mono { font-size: 0.8125rem; color: var(--fg-3); }
+.certs__more .certs__list { margin-top: 12px; }
+.certs__list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); padding: 1px 0 0 1px; }
 .cert { display: flex; gap: 20px; padding: 24px; margin: -1px 0 0 -1px; border: 1px solid var(--line); background: rgba(8, 7, 6, 0.9); transition: background-color .4s var(--ease); }
 .cert:hover { background: var(--elevated); }
 .cert__year { padding-top: 3px; font-size: 0.8125rem; color: var(--accent); font-variant-numeric: tabular-nums; }
@@ -279,10 +290,11 @@ main, .footer { position: relative; z-index: 2; }
 .contact__title { font-size: clamp(3rem, 9vw, 9rem); line-height: 0.92; letter-spacing: -0.055em; max-width: 14ch; }
 .contact__title .serif { color: var(--accent); }
 .socials { display: flex; gap: clamp(16px, 3vw, 40px); flex-wrap: wrap; justify-content: center; }
-.socials a { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: var(--fg-2); transition: color .3s; }
-.socials a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: var(--fg); transform: scaleX(0); transform-origin: right; transition: transform .6s var(--ease); }
-.socials a:hover { color: var(--fg); }
-.socials a:hover::after { transform: scaleX(1); transform-origin: left; }
+.socials a, .socials button { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: var(--fg-2); transition: color .3s; }
+.socials a::after, .socials button::after { content: ''; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: var(--fg); transform: scaleX(0); transform-origin: right; transition: transform .6s var(--ease); }
+.socials a:hover, .socials button:hover { color: var(--fg); }
+.socials button { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.socials a:hover::after, .socials button:hover::after { transform: scaleX(1); transform-origin: left; }
 
 .footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 28px var(--pad) max(28px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: 0.875rem; color: var(--fg-2); }
 .footer a { display: inline-flex; align-items: center; min-height: 44px; }

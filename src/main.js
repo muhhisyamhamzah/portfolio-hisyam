@@ -27,7 +27,7 @@ function buildPresets() {
   const narrow = narrowMQ.matches;
   const k = narrow ? 0.3 : 1; // geser horizontal lebih kecil di layar sempit
   const P = {
-    hero:     { x: narrow ? 0.35 : 2.05, y: narrow ? 1.35 : 0.78, scale: narrow ? 0.5 : 0.64, rotY: 0, smoke: 1, particles: 1, amp: 0.22 },
+    hero:     { x: narrow ? 0.55 : 2.05, y: narrow ? 1.5 : 0.78, scale: narrow ? 0.36 : 0.64, rotY: 0, smoke: 1, particles: 1, amp: 0.22 },
     about:    { x: 2.5 * k, y: 0.1, scale: 0.72, rotY: 0.8, smoke: 0.55, particles: 0.8, amp: 0.3 },
     projects: { x: 3.35 * k, y: 1.85, scale: 0.3, rotY: 1.6, smoke: 0.35, particles: 0.6, amp: 0.18 },
     skills:   { x: 3.1 * k, y: -1.35, scale: 0.55, rotY: 2.4, smoke: 0.45, particles: 0.7, amp: 0.34 },
@@ -311,7 +311,7 @@ function setupScrollAnimations() {
       scrollTrigger: {
         trigger: '.projects', pin: '.projects__pin', start: 'top top', end: () => `+=${dist()}`,
         scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
-        onRefresh: () => { lefts = cards.map((c) => c.offsetLeft); },
+        onRefresh: () => { lefts = cards.map((c) => c.offsetLeft + c.offsetWidth / 2); },
         // Penghitung hanya berjalan saat section proyek aktif (+ sisa waktu scrub)
         onToggle: (self) => {
           if (self.isActive) { idle?.kill(); gsap.ticker.add(onTick); }
@@ -325,7 +325,8 @@ function setupScrollAnimations() {
       const d = dist();
       barTo(d ? x / d : 0);
       let i = 0;
-      lefts.forEach((l, n) => { if (l <= x + innerWidth * 0.45) i = n; });
+      // Kartu dianggap aktif saat titik tengahnya melewati tengah layar
+      lefts.forEach((c, n) => { if (c <= x + innerWidth / 2) i = n; });
       if (i !== shown) { shown = i; countEl.textContent = String(i + 1).padStart(2, '0'); }
     };
     // Isi visual tiap kartu bergeser sedikit lebih lambat dari kartunya: kesan kedalaman
@@ -395,6 +396,9 @@ function setupScrollAnimations() {
     ScrollTrigger.create({ trigger: sec, start: 'top 50%', end: 'bottom 50%', onToggle: (s) => a.classList.toggle('is-active', s.isActive) });
   });
 
+  // Trigger dihitung ulang sesuai urutan di halaman, bukan urutan pembuatannya:
+  // pin proyek kini ada di atas Tentang, jadi jarak pin harus dihitung lebih dulu
+  ScrollTrigger.sort();
   ScrollTrigger.refresh();
 }
 
@@ -461,9 +465,14 @@ if (reduced) {
   const sceneReady = scene ? scene.ready.then(() => scene.start()) : Promise.resolve();
   const count = { v: 0 };
   const countEl = $('[data-count]');
-  const minTime = new Promise((r) => setTimeout(r, 1700));
+  // Kunjungan pertama dapat intro penuh; kunjungan ulang atau link ke bagian tertentu langsung masuk
+  let seen = false;
+  try { seen = sessionStorage.getItem('hh-seen') === '1'; sessionStorage.setItem('hh-seen', '1'); } catch (e) { /* storage diblokir */ }
+  const quick = seen || location.hash.length > 1;
+  const loadTime = quick ? 0.4 : 1.7;
+  const minTime = new Promise((r) => setTimeout(r, loadTime * 1000));
   gsap.to(count, {
-    v: 100, duration: 1.7, ease: 'power2.inOut',
+    v: 100, duration: loadTime, ease: 'power2.inOut',
     onUpdate: () => {
       countEl.textContent = String(Math.round(count.v)).padStart(3, '0');
       gsap.set('.loader__bar span', { scaleX: count.v / 100 });
@@ -476,6 +485,25 @@ if (reduced) {
     intro();
   });
 }
+
+/* ---------- Salin email (mailto tidak jalan tanpa aplikasi email) ---------- */
+$$('[data-copy]').forEach((btn) => {
+  const label = btn.textContent;
+  let reset;
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      btn.textContent = 'Email tersalin ✓';
+    } catch (e) {
+      btn.textContent = btn.dataset.copy; // clipboard diblokir: tampilkan alamatnya agar bisa disalin manual
+    }
+    clearTimeout(reset);
+    reset = setTimeout(() => { btn.textContent = label; }, 2400);
+  });
+});
+
+/* ---------- Daftar sertifikat lengkap: tinggi halaman berubah, hitung ulang posisi scroll ---------- */
+$$('.certs__more').forEach((d) => d.addEventListener('toggle', () => ScrollTrigger.refresh()));
 
 /* ---------- Galeri alur proyek ---------- */
 initGallery({
