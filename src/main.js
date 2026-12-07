@@ -75,9 +75,13 @@ if (!reduced) {
   lenis.stop();
 }
 function scrollToTarget(hash) {
-  const el = hash === '#top' ? 0 : $(hash);
-  if (el === null) return;
-  lenis ? lenis.scrollTo(el, { duration: 1.6, offset: el === 0 ? 0 : -96 }) : (el === 0 ? window.scrollTo(0, 0) : el.scrollIntoView());
+  const target = document.getElementById(hash.slice(1));
+  if (!target) return;
+  const el = hash === '#top' ? 0 : target;
+  // Fokus ikut pindah ke tujuan (skip link & navigasi keyboard), tanpa lompatan scroll
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
+  lenis ? lenis.scrollTo(el, { duration: 1.6 }) : (el === 0 ? window.scrollTo(0, 0) : el.scrollIntoView());
 }
 $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
   const h = a.getAttribute('href');
@@ -85,7 +89,11 @@ $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
   e.preventDefault();
   closeMenu();
   scrollToTarget(h);
+  // URL ikut bagian yang dituju, supaya bisa dibagikan
+  history.replaceState(null, '', h === '#top' ? location.pathname + location.search : h);
 }));
+// Dibuka dari link dengan hash (mis. /#proyek): gulir ke sana setelah halaman siap
+const openInitialHash = () => { if (location.hash.length > 1) scrollToTarget(location.hash); };
 
 /* ---------- Mobile menu ---------- */
 const menuBtn = $('.nav__menu');
@@ -426,6 +434,7 @@ function intro() {
       document.body.classList.remove('is-loading');
       $('.loader').style.display = 'none';
       lenis?.start();
+      openInitialHash();
     }, '-=0.9')
     .add(initHeroMouseDepth);
   if (scene) {
@@ -448,6 +457,8 @@ if (reduced) {
       trigger: sec, start: 'top 55%', end: 'bottom 55%', onToggle: (s) => s.isActive && goTo(sec.dataset.scene),
     }));
     $$('[data-counter]').forEach((el) => { el.textContent = String(el.dataset.counter).padStart(2, '0'); });
+    ScrollTrigger.refresh();
+    openInitialHash();
   });
 } else {
   const sceneReady = scene ? scene.ready.then(() => scene.start()) : Promise.resolve();
