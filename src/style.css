@@ -221,31 +221,6 @@ main, .footer { position: relative; z-index: 2; }
 }
 
 /* Mini visuals */
-.viz-dash { display: grid; grid-template-columns: 52px 1fr; }
-.viz-dash__side { border-right: 1px solid var(--line-soft); padding: 16px 12px; display: flex; flex-direction: column; gap: 10px; }
-.viz-dash__side i { height: 8px; border-radius: 4px; background: var(--line); }
-.viz-dash__side i:first-child { background: var(--fg-2); }
-.viz-dash__main { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-.viz-dash__kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.viz-dash__kpis b { height: 36px; border-radius: 8px; border: 1px solid var(--line); background: linear-gradient(90deg, color-mix(in srgb, var(--fg) 8%, transparent), transparent); }
-.viz-dash__bars { flex: 1; display: flex; align-items: flex-end; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
-.viz-dash__bars s { flex: 1; height: var(--h); border-radius: 4px 4px 0 0; background: linear-gradient(180deg, var(--fg-2), color-mix(in srgb, var(--fg-2) 15%, transparent)); transform-origin: bottom; }
-.viz-dash__bars s:nth-child(6) { background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 15%, transparent)); }
-.viz-dash__rows { display: flex; flex-direction: column; gap: 6px; }
-.viz-dash__rows u { height: 6px; border-radius: 3px; background: var(--line); text-decoration: none; }
-.viz-dash__rows u:nth-child(2) { width: 70%; }
-
-.viz-contract { padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; }
-.viz-contract__line { position: absolute; left: 32px; right: 32px; top: 64px; height: 1px; background: linear-gradient(90deg, var(--line), var(--fg-2)); }
-.viz-contract__pts { position: relative; display: flex; justify-content: space-between; padding: 0 8px; margin-top: 30px; }
-.viz-contract__pts span { position: relative; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 1px solid var(--fg-2); }
-.viz-contract__pts span.hot { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 16px var(--accent); }
-.viz-contract__pts span.end { background: var(--fg); }
-.viz-contract__pts em { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-family: var(--mono); font-size: 0.6875rem; color: var(--fg-3); }
-.viz-contract__docs { display: flex; gap: 8px; }
-.viz-contract__docs b { font-weight: 500; font-size: 0.75rem; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: color-mix(in srgb, var(--fg) 4%, transparent); color: var(--fg-2); }
-.viz-contract__docs b:first-child { color: var(--fg); border-color: var(--line-strong); }
-
 .viz-ledger { padding: 16px 22px; display: flex; flex-direction: column; gap: 4px; font-size: 0.8125rem; }
 .viz-ledger__row, .viz-ledger__sum { display: grid; grid-template-columns: 1.4fr 1fr 1fr; padding: 6px 0; border-bottom: 1px solid var(--line-soft); color: var(--fg-2); font-variant-numeric: tabular-nums; }
 .viz-ledger__row.head { color: var(--fg-3); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -311,6 +286,13 @@ main, .footer { position: relative; z-index: 2; }
 
 .footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 28px var(--pad) max(28px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: 0.875rem; color: var(--fg-2); }
 .footer a { display: inline-flex; align-items: center; min-height: 44px; }
+/* Footer menutup canvas 3D: tanpa latar, teks abu-abu tenggelam di objek yang terang */
+.footer { background: var(--bg); }
+/* HP: dua kolom rapi (identitas kiri, aksi kanan) alih-alih tiga baris yang terpecah */
+@media (max-width: 760px) {
+  .footer { display: grid; grid-template-rows: auto auto; grid-auto-flow: column; grid-auto-columns: 1fr auto; column-gap: 16px; row-gap: 4px; align-items: center; }
+  .footer > :nth-child(n+3) { justify-self: end; }
+}
 .footer a:hover { color: var(--fg); }
 
 /* Reduced motion: semua langsung tampil */

@@ -346,9 +346,6 @@ function setupScrollAnimations() {
     onEnter: (b) => gsap.to(b, { y: 0, autoAlpha: 1, stagger: 0.08, duration: 1.05, overwrite: true }),
   });
 
-  // Mini visual proyek: batang grafik tumbuh
-  gsap.from('.viz-dash__bars s', { scaleY: 0, stagger: 0.06, duration: 1.4, scrollTrigger: { trigger: '.projects', start: 'top 60%' } });
-
   // Garis timeline
   gsap.to('.timeline__line span', {
     scaleY: 1, ease: 'none',
