@@ -110,8 +110,9 @@ main, .footer { position: relative; z-index: 2; }
   background: color-mix(in srgb, var(--card) 86%, transparent); border: 1px solid color-mix(in srgb, var(--fg) 8%, transparent);
   transition: translate .6s var(--ease);
 }
-.nav.is-hidden { translate: 0 calc(-100% - 24px); }
-.nav.is-hidden:focus-within { translate: 0 0; } /* fokus keyboard selalu terlihat */
+/* !important: GSAP menulis translate:none inline saat menganimasikan nav di intro */
+.nav.is-hidden { translate: 0 calc(-100% - 24px) !important; }
+.nav.is-hidden:focus-within { translate: 0 0 !important; } /* fokus keyboard selalu terlihat */
 .nav__logo { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font-family: var(--serif); font-style: italic; font-size: 1.75rem; line-height: 1; transition: opacity .3s; }
 .nav__logo:hover { opacity: 0.7; }
 .nav__logo em { color: var(--accent); }
@@ -164,7 +165,7 @@ main, .footer { position: relative; z-index: 2; }
 .hero__lead .serif { color: var(--fg); font-size: 1.12em; }
 .hero__intro { position: relative; display: flex; flex-direction: column; gap: 14px; }
 /* Redam asap 3D tepat di belakang teks pembuka, bukan di seluruh hero */
-.hero__intro::before { content: ''; position: absolute; inset: -40px -56px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 78%, transparent), transparent); }
+.hero__intro::before { content: ''; position: absolute; inset: -40px max(-56px, calc(-1 * var(--pad))); z-index: -1; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 78%, transparent), transparent); }
 /* Bukti singkat untuk pembaca yang hanya sekilas: tempat magang, hasil, ketersediaan */
 .hero__proof { max-width: 44ch; font-size: 0.9375rem; line-height: 1.5; color: var(--fg-2); }
 .hero__ctas { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -211,6 +212,9 @@ main, .footer { position: relative; z-index: 2; }
 .card__num { font-family: var(--mono); font-size: 0.8125rem; color: var(--fg-3); }
 .card h3 { font-size: clamp(1.4rem, 1.9vw, 1.8rem); letter-spacing: -0.03em; line-height: 1.1; }
 .card p { color: var(--fg-2); font-size: 0.9rem; line-height: 1.55; }
+/* .card--end .h2 mengalahkan .card p/.card h3 agar judul penutup tampil sebagai judul */
+.card--end .h2 { font-size: clamp(1.9rem, 3vw, 2.75rem); line-height: 1.05; letter-spacing: -0.035em; color: var(--fg); }
+.card__end-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 .card--end { justify-content: center; align-items: flex-start; gap: 32px; padding: 48px; background: transparent; border-style: dashed; border-color: var(--line-strong); }
 .tag { font-size: 0.75rem; padding: 6px 12px; border-radius: var(--r-pill); border: 1px solid var(--line-strong); color: var(--fg-2); }
 .tag--live { border-color: var(--accent); color: var(--accent); }

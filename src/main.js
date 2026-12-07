@@ -27,7 +27,7 @@ function buildPresets() {
   const narrow = narrowMQ.matches;
   const k = narrow ? 0.3 : 1; // geser horizontal lebih kecil di layar sempit
   const P = {
-    hero:     { x: narrow ? 0.55 : 2.05, y: narrow ? 1.5 : 0.78, scale: narrow ? 0.36 : 0.64, rotY: 0, smoke: 1, particles: 1, amp: 0.22 },
+    hero:     { x: narrow ? 0.8 : 2.05, y: narrow ? 1.5 : 0.78, scale: narrow ? 0.36 : 0.64, rotY: 0, smoke: 1, particles: 1, amp: 0.22 },
     about:    { x: 2.5 * k, y: 0.1, scale: 0.72, rotY: 0.8, smoke: 0.55, particles: 0.8, amp: 0.3 },
     projects: { x: 3.35 * k, y: 1.85, scale: 0.3, rotY: 1.6, smoke: 0.35, particles: 0.6, amp: 0.18 },
     skills:   { x: 3.1 * k, y: -1.35, scale: 0.55, rotY: 2.4, smoke: 0.45, particles: 0.7, amp: 0.34 },
@@ -42,6 +42,8 @@ function buildPresets() {
       if (name === 'hero') continue;
       p.scale *= 0.6; p.y = 1.75 * flip; flip *= -1;
     }
+    // Kontak: deretan link ada di bawah, jadi bola diparkir di ruang kosong di atas judul
+    P.contact.y = 1.85; P.contact.scale = 0.4;
   }
   return P;
 }
@@ -379,7 +381,7 @@ function setupScrollAnimations() {
     .to('.hero__title', { yPercent: 18, ease: 'none' }, 0)
     .to('.hero__over', { y: -40, autoAlpha: 0, ease: 'none' }, 0)
     .to('.hero__bottom', { y: -70, autoAlpha: 0, ease: 'none' }, 0)
-    .to('.hero__meta', { autoAlpha: 0, ease: 'none' }, 0);
+    .fromTo('.hero__meta', { autoAlpha: 1 }, { autoAlpha: 0, ease: 'none', immediateRender: false }, 0);
 
   // Bola 3D berpindah per section
   $$('[data-scene]').forEach((sec) => {
