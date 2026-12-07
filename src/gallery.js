@@ -54,7 +54,9 @@ export function initGallery({ onOpen, onClose } = {}) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'gallery__thumb';
-      b.innerHTML = `<img src="${it.src}" alt="" loading="lazy" decoding="async" width="${it.w}" height="${it.h}"><span class="mono">${String(n + 1).padStart(2, '0')}</span>`;
+      // Thumbnail kecil (240px, public/projects/<slug>/t/), bukan gambar penuh
+      const thumb = it.src.replace(/\/([^/]+)\.\w+$/, '/t/$1.jpg');
+      b.innerHTML = `<img src="${thumb}" alt="" loading="lazy" decoding="async" width="240" height="150"><span class="mono">${String(n + 1).padStart(2, '0')}</span>`;
       b.setAttribute('aria-label', `${n + 1}. ${it.title}`);
       b.addEventListener('click', () => show(n));
       li.append(b);
