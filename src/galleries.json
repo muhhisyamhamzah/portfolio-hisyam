@@ -69,7 +69,7 @@
    "w": 761,
    "h": 2400,
    "title": "Petugas · Rekap harian di HP",
-   "desc": "",
+   "desc": "Ringkasan kegiatan harian petugas dalam tampilan HP.",
    "kind": "shot"
   },
   {
@@ -85,7 +85,7 @@
    "w": 780,
    "h": 2150,
    "title": "Petugas · Jadwal di HP",
-   "desc": "",
+   "desc": "Jadwal shift harian petugas dalam tampilan HP.",
    "kind": "shot"
   },
   {
@@ -101,7 +101,7 @@
    "w": 717,
    "h": 2400,
    "title": "Petugas · Lembur di HP",
-   "desc": "",
+   "desc": "Penugasan lembur dan tanggapan petugas dalam tampilan HP.",
    "kind": "shot"
   },
   {
@@ -109,7 +109,7 @@
    "w": 1600,
    "h": 1341,
    "title": "Petugas · Profil",
-   "desc": "",
+   "desc": "Data diri petugas, ringkasan aktivitas, dan ganti kata sandi.",
    "kind": "shot"
   },
   {
@@ -117,7 +117,7 @@
    "w": 465,
    "h": 2400,
    "title": "Petugas · Profil di HP",
-   "desc": "",
+   "desc": "Halaman profil yang sama dalam tampilan HP.",
    "kind": "shot"
   },
   {
@@ -149,7 +149,7 @@
    "w": 1600,
    "h": 1013,
    "title": "Admin · Data petugas",
-   "desc": "",
+   "desc": "Daftar petugas per divisi beserta kontak dan statusnya.",
    "kind": "shot"
   },
   {
@@ -165,7 +165,7 @@
    "w": 1600,
    "h": 1341,
    "title": "Admin · Profil",
-   "desc": "",
+   "desc": "Data akun admin dan ganti kata sandi.",
    "kind": "shot"
   },
   {
@@ -181,7 +181,7 @@
    "w": 1200,
    "h": 1682,
    "title": "Admin Pengawas · Laporan petugas",
-   "desc": "",
+   "desc": "Laporan petugas dalam mode baca saja, tanpa tombol ubah.",
    "kind": "shot"
   },
   {
@@ -205,7 +205,7 @@
    "w": 1600,
    "h": 1013,
    "title": "Admin Pengawas · Data petugas",
-   "desc": "",
+   "desc": "Daftar petugas dalam mode baca saja.",
    "kind": "shot"
   },
   {
@@ -213,7 +213,7 @@
    "w": 1600,
    "h": 1353,
    "title": "Admin Pengawas · Rekapitulasi",
-   "desc": "",
+   "desc": "Rekap laporan dan lembur setiap petugas dalam satu periode.",
    "kind": "shot"
   },
   {
@@ -221,7 +221,7 @@
    "w": 1600,
    "h": 1341,
    "title": "Admin Pengawas · Profil",
-   "desc": "",
+   "desc": "Data akun Admin Pengawas dan ganti kata sandi.",
    "kind": "shot"
   },
   {
@@ -237,7 +237,7 @@
    "w": 1600,
    "h": 1371,
    "title": "Super Admin · Kelola arsip foto",
-   "desc": "Unduh atau hapus foto lama per periode, dengan konfirmasi mengetik \"HAPUS\".",
+   "desc": "Unduh atau hapus foto lama per periode, dengan konfirmasi mengetik “HAPUS”.",
    "kind": "shot"
   }
  ],
@@ -247,7 +247,7 @@
    "w": 1440,
    "h": 900,
    "title": "Tampilan awal: Beranda",
-   "desc": "Kontrak yang perlu ditindaklanjuti: sudah lewat dan habis dalam 90 hari.",
+   "desc": "Ringkasan kontrak per status, grafik kontrak yang berakhir 12 bulan ke depan, dan pengingat bulan ini.",
    "kind": "shot"
   },
   {
@@ -271,15 +271,15 @@
    "w": 1440,
    "h": 900,
    "title": "Gagal masuk",
-   "desc": "Pesan jelas, dan akun dikunci sementara setelah beberapa kali salah.",
+   "desc": "Pesan yang jelas, dan akun dikunci sementara setelah beberapa kali salah.",
    "kind": "shot"
   },
   {
    "src": "/projects/contract/04.webp",
    "w": 1440,
    "h": 900,
-   "title": "Beranda",
-   "desc": "Agenda kontrak diurutkan dari yang paling mendesak.",
+   "title": "Beranda · Aktivitas dan adendum",
+   "desc": "Aktivitas terakhir, adendum yang sedang diproses, dan agenda kontrak yang paling mendesak.",
    "kind": "shot"
   },
   {
@@ -287,7 +287,7 @@
    "w": 1440,
    "h": 900,
    "title": "Notifikasi pengingat",
-   "desc": "Pengingat 3, 2, dan 1 bulan sebelum kontrak habis.",
+   "desc": "Pengingat 3, 2, dan 1 bulan sebelum kontrak habis, juga dikirim ke email.",
    "kind": "shot"
   },
   {
@@ -295,7 +295,7 @@
    "w": 1440,
    "h": 900,
    "title": "Daftar kontrak",
-   "desc": "Cari, filter status, urutkan, dan unduh Excel.",
+   "desc": "Cari, filter status, urutkan, pilih beberapa sekaligus, dan unduh Excel.",
    "kind": "shot"
   },
   {
@@ -303,19 +303,11 @@
    "w": 1440,
    "h": 900,
    "title": "Detail kontrak",
-   "desc": "Data kontrak, ketentuan, dan semua dokumen PKS serta adendum.",
+   "desc": "Data, ketentuan, dan dokumen kontrak, dengan pertanyaan langsung: diperpanjang atau tidak?",
    "kind": "shot"
   },
   {
    "src": "/projects/contract/08.webp",
-   "w": 1440,
-   "h": 900,
-   "title": "Riwayat kontrak",
-   "desc": "Siapa, kapan, dan apa yang diubah.",
-   "kind": "shot"
-  },
-  {
-   "src": "/projects/contract/09.webp",
    "w": 1440,
    "h": 900,
    "title": "Catat adendum",
@@ -323,7 +315,7 @@
    "kind": "shot"
   },
   {
-   "src": "/projects/contract/10.webp",
+   "src": "/projects/contract/09.webp",
    "w": 1440,
    "h": 900,
    "title": "Ubah data kontrak",
@@ -331,15 +323,15 @@
    "kind": "shot"
   },
   {
-   "src": "/projects/contract/11.webp",
+   "src": "/projects/contract/10.webp",
    "w": 1440,
    "h": 900,
    "title": "Tandai selesai",
-   "desc": "Dengan keterangan, supaya pengingat berhenti.",
+   "desc": "Wajib mengisi keterangan, supaya pengingat berhenti.",
    "kind": "shot"
   },
   {
-   "src": "/projects/contract/12.webp",
+   "src": "/projects/contract/11.webp",
    "w": 1440,
    "h": 900,
    "title": "Tambah kontrak",
@@ -347,7 +339,7 @@
    "kind": "shot"
   },
   {
-   "src": "/projects/contract/13.webp",
+   "src": "/projects/contract/12.webp",
    "w": 1200,
    "h": 1740,
    "title": "Flowchart alur admin",
@@ -355,7 +347,7 @@
    "kind": "flow"
   },
   {
-   "src": "/projects/contract/14.webp",
+   "src": "/projects/contract/13.webp",
    "w": 1440,
    "h": 900,
    "title": "Admin · Akun pengguna",
@@ -363,7 +355,7 @@
    "kind": "shot"
   },
   {
-   "src": "/projects/contract/15.webp",
+   "src": "/projects/contract/14.webp",
    "w": 1440,
    "h": 900,
    "title": "Admin · Tambah akun",
@@ -371,15 +363,15 @@
    "kind": "shot"
   },
   {
-   "src": "/projects/contract/16.webp",
+   "src": "/projects/contract/15.webp",
    "w": 1440,
    "h": 900,
    "title": "Admin · Reset kata sandi",
-   "desc": "",
+   "desc": "Admin diminta konfirmasi dulu sebelum kata sandi pegawai direset.",
    "kind": "shot"
   },
   {
-   "src": "/projects/contract/17.webp",
+   "src": "/projects/contract/16.webp",
    "w": 1440,
    "h": 900,
    "title": "Admin · Kata sandi sementara",
@@ -387,15 +379,15 @@
    "kind": "shot"
   },
   {
-   "src": "/projects/contract/18.webp",
+   "src": "/projects/contract/17.webp",
    "w": 1440,
    "h": 900,
    "title": "Admin · Menu akun",
-   "desc": "",
+   "desc": "Menu tindakan untuk setiap akun, termasuk ubah data dan nonaktifkan akun.",
    "kind": "shot"
   },
   {
-   "src": "/projects/contract/19.webp",
+   "src": "/projects/contract/18.webp",
    "w": 1440,
    "h": 900,
    "title": "Admin · Nonaktifkan akun",
@@ -403,11 +395,19 @@
    "kind": "shot"
   },
   {
-   "src": "/projects/contract/20.webp",
+   "src": "/projects/contract/19.webp",
    "w": 1440,
    "h": 900,
    "title": "Admin · Riwayat perubahan",
-   "desc": "Semua perubahan kontrak dan akun tercatat.",
+   "desc": "Semua perubahan kontrak dan akun tercatat: siapa, kapan, dan apa.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/contract/20.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Profil",
+   "desc": "Data diri, email pengingat, notifikasi di perangkat, dan ganti kata sandi.",
    "kind": "shot"
   }
  ],
@@ -441,7 +441,7 @@
    "w": 960,
    "h": 1280,
    "title": "Menguji skrip",
-   "desc": "",
+   "desc": "Menjalankan dan menguji skrip otomasi di laptop kantor.",
    "kind": "shot"
   },
   {
@@ -465,7 +465,41 @@
    "w": 960,
    "h": 1280,
    "title": "Kegiatan lapangan",
-   "desc": "",
+   "desc": "Ikut kegiatan petugas lapangan PLN.",
+   "kind": "shot"
+  }
+ ],
+ "etsy": [
+  {
+   "src": "/projects/etsy/00.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Toko Nararumi di Etsy",
+   "desc": "Toko kaos bertema bootleg untuk pembeli di Amerika Serikat: 240 desain, 752 penjualan, rating 4,9 dari 107 ulasan (November 2026).",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/etsy/01.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Contoh desain",
+   "desc": "Kolase foto, tipografi tebal, dan efek cahaya, dikerjakan di Adobe Photoshop. Sekitar 40% desain toko ini saya yang membuat.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/etsy/02.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Contoh desain",
+   "desc": "Sebagian desain kaos yang saya buat untuk toko Nararumi.",
+   "kind": "shot"
+  },
+  {
+   "src": "/projects/etsy/03.webp",
+   "w": 1440,
+   "h": 900,
+   "title": "Contoh desain",
+   "desc": "Sebagian desain kaos yang saya buat untuk toko Nararumi.",
    "kind": "shot"
   }
  ]

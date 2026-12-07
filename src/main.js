@@ -30,10 +30,9 @@ function buildPresets() {
     hero:     { x: narrow ? 0.35 : 2.05, y: narrow ? 1.35 : 0.78, scale: narrow ? 0.5 : 0.64, rotY: 0, smoke: 1, particles: 1, amp: 0.22 },
     about:    { x: 2.5 * k, y: 0.1, scale: 0.72, rotY: 0.8, smoke: 0.55, particles: 0.8, amp: 0.3 },
     projects: { x: 3.35 * k, y: 1.85, scale: 0.3, rotY: 1.6, smoke: 0.35, particles: 0.6, amp: 0.18 },
-    skills:   { x: -2.7 * k, y: -0.4, scale: 0.7, rotY: 2.4, smoke: 0.45, particles: 0.7, amp: 0.34 },
-    process:  { x: 2.6 * k, y: 1.0, scale: 0.5, rotY: 3.2, smoke: 0.4, particles: 0.7, amp: 0.26 },
-    exp:      { x: 3.3 * k, y: 1.35, scale: 0.45, rotY: 4.0, smoke: 0.45, particles: 0.7, amp: 0.3 },
-    faq:      { x: -2.5 * k, y: -0.9, scale: 0.55, rotY: 4.6, smoke: 0.4, particles: 0.6, amp: 0.24 },
+    skills:   { x: 3.1 * k, y: -1.35, scale: 0.55, rotY: 2.4, smoke: 0.45, particles: 0.7, amp: 0.34 },
+    exp:      { x: 3.5 * k, y: 1.5, scale: 0.36, rotY: 4.0, smoke: 0.45, particles: 0.7, amp: 0.3 },
+    certs:    { x: 2.7 * k, y: -1.45, scale: 0.4, rotY: 4.3, smoke: 0.4, particles: 0.65, amp: 0.26 },
     contact:  { x: 3.0 * k, y: -1.05, scale: 0.8, rotY: 6.2, smoke: 1.15, particles: 1, amp: 0.28 },
   };
   // Layar sempit: teks memenuhi lebar, jadi bola dikecilkan dan diletakkan di tepi atas/bawah
@@ -156,6 +155,26 @@ if (finePointer && !reduced) {
     });
     el.addEventListener('pointerleave', () => { r = null; xTo(0); yTo(0); ixTo(0); iyTo(0); });
   });
+  // Keahlian: sorotan mengikuti kursor; garis antar kartu ikut menyala
+  const grid = $('.skills__grid');
+  if (grid) {
+    const skills = $$('.skill', grid);
+    let rects = null, raf = 0, ev = null;
+    const measure = () => { rects = { g: grid.getBoundingClientRect(), s: skills.map((el) => el.getBoundingClientRect()) }; };
+    const paint = () => {
+      raf = 0;
+      grid.style.setProperty('--gx', `${ev.clientX - rects.g.left}px`);
+      grid.style.setProperty('--gy', `${ev.clientY - rects.g.top}px`);
+      skills.forEach((el, i) => {
+        el.style.setProperty('--mx', `${ev.clientX - rects.s[i].left}px`);
+        el.style.setProperty('--my', `${ev.clientY - rects.s[i].top}px`);
+      });
+    };
+    grid.addEventListener('pointerenter', measure);
+    grid.addEventListener('pointermove', (e) => { if (!rects) measure(); ev = e; if (!raf) raf = requestAnimationFrame(paint); });
+    grid.addEventListener('pointerleave', () => { rects = null; grid.style.removeProperty('--gx'); grid.style.removeProperty('--gy'); });
+    window.addEventListener('scroll', () => { rects = null; }, { passive: true });
+  }
   // Kartu: miring maksimal 4°
   $$('[data-tilt]').forEach((card) => {
     gsap.set(card, { transformPerspective: 1200 });
@@ -197,6 +216,16 @@ ScrollTrigger.create({
   onUpdate: (self) => nav.classList.toggle('is-hidden', self.direction === 1 && self.scroll() > 400 && menu.hidden),
 });
 
+/* ---------- Nomor section besar di belakang judul ---------- */
+const ghosts = $$('.section__head').map((head) => {
+  const n = head.querySelector('.overline')?.textContent.match(/^\s*(\d{2})/)?.[1];
+  if (!n) return null;
+  const g = document.createElement('span');
+  g.className = 'ghost-num'; g.setAttribute('aria-hidden', 'true'); g.textContent = n;
+  head.prepend(g);
+  return g;
+}).filter(Boolean);
+
 /* ---------- Animasi yang butuh font sudah siap ---------- */
 function setupScrollAnimations() {
   // Judul section: baris naik dari balik masker
@@ -227,18 +256,13 @@ function setupScrollAnimations() {
     }),
   });
 
-  // Elemen umum muncul dari bawah
-  // Blur hanya pada elemen kecil (blur di elemen besar mahal untuk GPU)
+  // Elemen umum muncul dari bawah. Tanpa blur: filter memaksa repaint tiap frame dan
+  // membuat lonjakan saat banyak elemen muncul bersamaan. Hanya transform + opacity.
   const revealEls = $$('.reveal-up');
-  revealEls.forEach((el) => { el._blur = el.offsetHeight < 240; });
   gsap.set(revealEls, { y: 36, autoAlpha: 0 });
-  revealEls.forEach((el) => el._blur && gsap.set(el, { filter: 'blur(8px)' }));
   ScrollTrigger.batch(revealEls, {
     start: 'top 82%', once: true,
-    onEnter: (b) => gsap.to(b, {
-      y: 0, autoAlpha: 1, filter: 'blur(0px)', stagger: 0.075, duration: 0.95, overwrite: true,
-      clearProps: 'filter',
-    }),
+    onEnter: (b) => gsap.to(b, { y: 0, autoAlpha: 1, stagger: 0.075, duration: 0.95, overwrite: true }),
   });
 
   // Angka berjalan
@@ -253,13 +277,14 @@ function setupScrollAnimations() {
 
   // Marquee: kecepatan ikut kecepatan scroll
   marquee = gsap.to('[data-marquee]', { xPercent: -50, repeat: -1, duration: 38, ease: 'none', paused: motionPaused });
+  const easeBack = gsap.to(marquee, { timeScale: 1, duration: 1.4, ease: 'power3.out', paused: true });
   ScrollTrigger.create({
     trigger: '.marquee', start: 'top bottom', end: 'bottom top',
     onUpdate: (self) => {
       const v = self.getVelocity();
       if (motionPaused) return;
       marquee.timeScale(gsap.utils.clamp(-3, 3, 1 + v / 600));
-      gsap.to(marquee, { timeScale: 1, duration: 1.4, ease: 'power3.out', overwrite: true });
+      easeBack.invalidate().restart(); // satu tween dipakai ulang, bukan tween baru tiap update
       if (scene) scene.state.spin = Math.min(Math.abs(v) / 2500, 1.2);
     },
   });
@@ -269,13 +294,32 @@ function setupScrollAnimations() {
   mm.add('(min-width: 901px)', () => {
     const track = $('.projects__track');
     const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
+    const cards = $$('.projects__track > .card:not(.card--end)');
+    const countEl = $('.projects__count b');
+    const barTo = gsap.quickSetter('.projects__bar span', 'scaleX');
+    let lefts = [], shown = 0, idle = null;
     const slide = gsap.to(track, {
       x: () => -dist(), ease: 'none',
       scrollTrigger: {
         trigger: '.projects', pin: '.projects__pin', start: 'top top', end: () => `+=${dist()}`,
         scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
+        onRefresh: () => { lefts = cards.map((c) => c.offsetLeft); },
+        // Penghitung hanya berjalan saat section proyek aktif (+ sisa waktu scrub)
+        onToggle: (self) => {
+          if (self.isActive) { idle?.kill(); gsap.ticker.add(onTick); }
+          else idle = gsap.delayedCall(1.3, () => { gsap.ticker.remove(onTick); onTick(); });
+        },
       },
     });
+    // Ikut posisi track yang sebenarnya (sudah dihaluskan scrub), bukan posisi scroll mentah
+    const onTick = () => {
+      const x = -gsap.getProperty(track, 'x');
+      const d = dist();
+      barTo(d ? x / d : 0);
+      let i = 0;
+      lefts.forEach((l, n) => { if (l <= x + innerWidth * 0.45) i = n; });
+      if (i !== shown) { shown = i; countEl.textContent = String(i + 1).padStart(2, '0'); }
+    };
     // Isi visual tiap kartu bergeser sedikit lebih lambat dari kartunya: kesan kedalaman
     $$('.card__visual > *').forEach((layer) => {
       gsap.fromTo(layer, { xPercent: 5 }, {
@@ -283,6 +327,7 @@ function setupScrollAnimations() {
         scrollTrigger: { trigger: layer.closest('.card'), containerAnimation: slide, start: 'left right', end: 'right left', scrub: 1.2 },
       });
     });
+    return () => { idle?.kill(); gsap.ticker.remove(onTick); };
   });
   // Kartu proyek masuk bertahap
   // batch: di desktop semua kartu masuk bersamaan bertahap; di HP (bertumpuk) tiap kartu saat terlihat
@@ -301,6 +346,27 @@ function setupScrollAnimations() {
     scaleY: 1, ease: 'none',
     scrollTrigger: { trigger: '.timeline', start: 'top 70%', end: 'bottom 60%', scrub: 1.2 },
   });
+
+  // Garis progres scroll di atas layar
+  gsap.to('.progress span', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+
+  // Nomor section besar bergerak lebih lambat dari isi
+  ghosts.forEach((g) => gsap.fromTo(g, { yPercent: 25 }, {
+    yPercent: -25, ease: 'none',
+    scrollTrigger: { trigger: g.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1 },
+  }));
+
+  // Titik timeline menyala saat garisnya lewat
+  $$('.tl').forEach((tl) => ScrollTrigger.create({
+    trigger: tl, start: 'top 62%',
+    onEnter: () => tl.classList.add('is-on'), onLeaveBack: () => tl.classList.remove('is-on'),
+  }));
+
+  // Chip keahlian muncul berurutan
+  $$('.skill').forEach((sk) => gsap.from($$('.chips li', sk), {
+    y: 12, autoAlpha: 0, stagger: 0.035, duration: 0.7,
+    scrollTrigger: { trigger: sk, start: 'top 78%', once: true },
+  }));
 
   // Hero: saat discroll keluar, judul bergerak lebih lambat dan isi bawah memudar
   gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1.2 } })
@@ -326,22 +392,6 @@ function setupScrollAnimations() {
 
   ScrollTrigger.refresh();
 }
-
-/* ---------- FAQ akordeon beranimasi ---------- */
-$$('.qa').forEach((d) => {
-  const sum = d.querySelector('summary');
-  const body = d.querySelector('.qa__a');
-  sum.addEventListener('click', (e) => {
-    if (reduced) return;
-    e.preventDefault();
-    if (d.open) {
-      gsap.to(body, { height: 0, duration: 0.6, ease: 'power3.inOut', onComplete: () => { d.open = false; gsap.set(body, { clearProps: 'height' }); ScrollTrigger.refresh(); } });
-    } else {
-      d.open = true;
-      gsap.fromTo(body, { height: 0 }, { height: 'auto', duration: 0.8, ease: 'power3.out', onComplete: () => ScrollTrigger.refresh() });
-    }
-  });
-});
 
 /* ---------- Kedalaman mouse di hero (sangat tipis) ---------- */
 function initHeroMouseDepth() {
@@ -391,6 +441,7 @@ if (reduced) {
   $('.loader').style.display = 'none';
   document.body.classList.remove('is-loading');
   $$('.about__statement .w').forEach((w) => (w.style.opacity = 1));
+  $$('.tl').forEach((tl) => tl.classList.add('is-on'));
   if (scene) { Object.assign(scene.state, PRESETS.hero); scene.requestRender(); }
   fontsReady.then(() => {
     $$('[data-scene]').forEach((sec) => ScrollTrigger.create({

@@ -94,7 +94,7 @@ export function createScene(canvas, { reduced = false } = {}) {
   const isSmall = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   // Anggaran piksel: layar Retina besar tidak perlu dirender penuh
-  const PIXEL_BUDGET = isSmall ? 1.6e6 : 2.6e6;
+  const PIXEL_BUDGET = isSmall ? 1.4e6 : 2.2e6;
   let quality = 1; // diturunkan oleh kualitas adaptif
   const pickDPR = () => Math.max(0.6, Math.min(window.devicePixelRatio, 1.5,
     Math.sqrt(PIXEL_BUDGET / (window.innerWidth * window.innerHeight))) * quality);
@@ -187,7 +187,7 @@ export function createScene(canvas, { reduced = false } = {}) {
         #endif`)
       .replace('#include <begin_vertex>', 'vec3 transformed=_p0;');
   };
-  const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(1.25, isSmall ? 20 : 40), blobMat);
+  const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(1.25, isSmall ? 14 : 24), blobMat);
   const group = new THREE.Group();
   group.add(blob);
   scene.add(group);
@@ -224,7 +224,10 @@ export function createScene(canvas, { reduced = false } = {}) {
   const mainPass = new RenderPass(scene, camera);
   mainPass.clear = false;
   composer.addPass(mainPass);
-  const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.24, 0.4, 0.9);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth / 2, window.innerHeight / 2), 0.24, 0.4, 0.9);
+  // Glow dirender setengah resolusi: blur-nya lebar, jadi bedanya tidak terlihat, tapi kerja GPU turun ~4x
+  const bloomSetSize = bloom.setSize.bind(bloom);
+  bloom.setSize = (w, h) => bloomSetSize(Math.ceil(w / 2), Math.ceil(h / 2));
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
 
@@ -281,9 +284,15 @@ export function createScene(canvas, { reduced = false } = {}) {
     else fastWindows = 0;
   }
 
+  // Layar 120/144 Hz: 3D cukup digambar ~60-72 fps. Scroll halaman tetap mengikuti refresh rate penuh,
+  // dan GPU punya ruang lebih untuk menggulir. Canvas yang tidak digambar ulang tetap menampilkan frame terakhir.
+  const MIN_STEP = 1 / 75;
+  let pending = 0;
   function tick() {
     timer.update();
-    const raw = timer.getDelta();
+    pending += timer.getDelta();
+    if (pending < MIN_STEP) return;
+    const raw = pending; pending = 0;
     adapt(raw);
     const dt = Math.min(raw, 0.05);
     elapsed += dt;

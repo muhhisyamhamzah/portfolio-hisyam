@@ -5,6 +5,7 @@ const NAMES = {
   sismon: 'Sistem Monitoring Petugas',
   contract: 'Contract Management',
   pln: 'Otomasi Token PLN',
+  etsy: 'Desain Kaos · Nararumi',
 };
 
 export function initGallery({ onOpen, onClose } = {}) {
@@ -30,6 +31,7 @@ export function initGallery({ onOpen, onClose } = {}) {
     stage.scrollTop = 0;
     $('.gallery__title').textContent = it.title;
     $('.gallery__desc').textContent = it.desc;
+    $('.gallery__desc').hidden = !it.desc;
     $('.gallery__count').textContent = `${String(index + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
     thumbs.querySelectorAll('button').forEach((b, n) => {
       const on = n === index;
