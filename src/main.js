@@ -6,6 +6,7 @@ import 'lenis/dist/lenis.css';
 import { createScene } from './scene.js';
 import { initGallery } from './gallery.js';
 
+clearTimeout(window.batasMuat);
 gsap.registerPlugin(ScrollTrigger, SplitText);
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.scrollTo(0, 0);
@@ -302,7 +303,10 @@ function setupScrollAnimations() {
   // Proyek: geser horizontal sambil dipin (desktop)
   const mm = gsap.matchMedia();
   mm.add('(min-width: 901px)', () => {
+    const root = document.documentElement;
+    root.classList.add('geser');
     const track = $('.projects__track');
+    const pin = $('.projects__pin');
     const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
     const cards = $$('.projects__track > .card:not(.card--end)');
     const countEl = $('.projects__count b');
@@ -331,6 +335,19 @@ function setupScrollAnimations() {
       lefts.forEach((c, n) => { if (c <= x + innerWidth / 2) i = n; });
       if (i !== shown) { shown = i; countEl.textContent = String(i + 1).padStart(2, '0'); }
     };
+    // Navigasi Tab: gulir halaman sampai kartu yang difokus ada di tengah layar.
+    // Browser juga menggeser isi .projects__pin sendiri; itu dikembalikan supaya deretan kartu tidak rusak.
+    const resetPin = () => { if (pin.scrollLeft) pin.scrollLeft = 0; };
+    const onFocus = (e) => {
+      if (!e.target.matches(':focus-visible')) return;
+      resetPin();
+      const card = e.target.closest('.card');
+      const x = gsap.utils.clamp(0, dist(), card.offsetLeft + card.offsetWidth / 2 - innerWidth / 2);
+      const y = slide.scrollTrigger.start + x;
+      lenis ? lenis.scrollTo(y, { duration: 0.6, force: true }) : window.scrollTo(0, y);
+    };
+    pin.addEventListener('scroll', resetPin);
+    track.addEventListener('focusin', onFocus);
     // Isi visual tiap kartu bergeser sedikit lebih lambat dari kartunya: kesan kedalaman
     $$('.card__visual > *').forEach((layer) => {
       gsap.fromTo(layer, { xPercent: 5 }, {
@@ -338,7 +355,11 @@ function setupScrollAnimations() {
         scrollTrigger: { trigger: layer.closest('.card'), containerAnimation: slide, start: 'left right', end: 'right left', scrub: 1.2 },
       });
     });
-    return () => { idle?.kill(); gsap.ticker.remove(onTick); };
+    return () => {
+      idle?.kill(); gsap.ticker.remove(onTick);
+      pin.removeEventListener('scroll', resetPin); track.removeEventListener('focusin', onFocus);
+      root.classList.remove('geser');
+    };
   });
   // Kartu proyek masuk bertahap
   // batch: di desktop semua kartu masuk bersamaan bertahap; di HP (bertumpuk) tiap kartu saat terlihat
@@ -491,16 +512,18 @@ if (reduced) {
 /* ---------- Salin email (mailto tidak jalan tanpa aplikasi email) ---------- */
 $$('[data-copy]').forEach((btn) => {
   const label = btn.textContent;
+  const status = $('[data-copy-status]');
   let reset;
   btn.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(btn.dataset.copy);
       btn.textContent = 'Email tersalin ✓';
+      status.textContent = 'Email tersalin';
     } catch (e) {
       btn.textContent = btn.dataset.copy; // clipboard diblokir: tampilkan alamatnya agar bisa disalin manual
     }
     clearTimeout(reset);
-    reset = setTimeout(() => { btn.textContent = label; }, 2400);
+    reset = setTimeout(() => { btn.textContent = label; status.textContent = ''; }, 2400);
   });
 });
 

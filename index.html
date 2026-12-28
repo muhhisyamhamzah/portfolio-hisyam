@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <!-- Layar pembuka hanya untuk browser yang menjalankan skrip. Kalau skrip utama gagal, isi tetap tampil. -->
+  <script>
+    document.documentElement.classList.add('js');
+    window.tampilkanIsi = () => document.documentElement.classList.remove('js');
+    window.batasMuat = setTimeout(window.tampilkanIsi, 10000);
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Hisyam Hamzah — Fullstack Developer</title>
@@ -52,9 +58,9 @@
     <a href="/CV-Muh-Hisyam-Hamzah.pdf" class="nav__status" target="_blank" rel="noopener" data-cursor>Lihat CV <span aria-hidden="true">↗</span></a>
     <button class="nav__menu" aria-expanded="false" aria-controls="mobile-menu" data-cursor>Menu</button>
   </header>
-  <div class="mobile-menu" id="mobile-menu" hidden>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menu" hidden>
     <a href="#proyek">Proyek</a><a href="#tentang">Tentang</a><a href="#keahlian">Keahlian</a><a href="#pengalaman">Pengalaman</a><a href="#kontak">Kontak</a><a href="/CV-Muh-Hisyam-Hamzah.pdf" target="_blank" rel="noopener">Lihat CV ↗</a>
-  </div>
+  </nav>
 
   <main id="main">
     <!-- HERO -->
@@ -67,7 +73,7 @@
       <div class="hero__bottom">
         <div class="hero__intro reveal-fade">
           <p class="hero__lead">Saya membangun aplikasi yang <em class="serif">bisa diandalkan</em>, dari sistem internal kantor sampai otomasi pekerjaan rutin.</p>
-          <p class="hero__proof">Magang fullstack di Badan Bank Tanah · 2 aplikasi internal · Siap kerja setelah pertengahan Desember 2026</p>
+          <p class="hero__proof">Magang fullstack di Badan Bank Tanah · 2 aplikasi internal · Siap bekerja penuh waktu</p>
         </div>
         <div class="hero__ctas reveal-fade">
           <a class="btn btn--solid magnetic" href="#proyek" data-cursor="Lihat"><span>Lihat Proyek</span></a>
@@ -113,9 +119,9 @@
           <article class="card" data-tilt>
             <div class="card__visual card__visual--shot"><img class="card__shot" src="/projects/contract/00.webp" alt="Beranda Contract Management" width="1440" height="900" loading="lazy" decoding="async" /></div>
             <div class="card__body">
-              <div class="card__top"><span class="card__num">02</span><span class="tag">Magang · 2026 · Tahap akhir</span></div>
+              <div class="card__top"><span class="card__num">02</span><span class="tag">Magang · 2026</span></div>
               <h3>Contract Management</h3>
-              <p>Menggantikan rekap kontrak (PKS) di Excel. Status kontrak dihitung otomatis dari tanggal berakhirnya, pengingat muncul 3, 2, dan 1 bulan sebelumnya, perpanjangan tercatat sebagai adendum, dan setiap perubahan tercatat siapa dan kapan. Saya mengerjakan UI/UX, frontend, dan backend-nya; aplikasi kini dalam tahap penyelesaian akhir.</p>
+              <p>Menggantikan rekap kontrak (PKS) di Excel. Status kontrak dihitung otomatis dari tanggal berakhirnya, pengingat muncul 3, 2, dan 1 bulan sebelumnya, perpanjangan tercatat sebagai adendum, dan setiap perubahan tercatat siapa dan kapan. Saya mengerjakan UI/UX, frontend, dan backend-nya. Aplikasi ini sudah dipakai di kantor.</p>
               <ul class="chips" translate="no"><li>React 19</li><li>TypeScript</li><li>Tailwind v4</li><li>FastAPI</li><li>PostgreSQL</li><li>Nginx</li></ul>
               <button class="card__open" type="button" data-gallery="contract" data-cursor="Buka"><span>Lihat alur &amp; tampilan</span><span class="mono">21 gambar</span></button>
             </div>
@@ -151,20 +157,18 @@
           <!-- 4 -->
           <article class="card" data-tilt>
             <div class="card__visual viz-data" aria-hidden="true">
-              <div class="viz-data__head mono"><span>Data uji</span><span>854 foto · 7 ekspresi</span></div>
-              <div class="viz-data__row"><span>senang</span><i style="--w:100.0%"></i><b>454</b></div>
-              <div class="viz-data__row"><span>netral</span><i style="--w:38.1%"></i><b>173</b></div>
-              <div class="viz-data__row"><span>marah</span><i style="--w:11.9%"></i><b>54</b></div>
-              <div class="viz-data__row"><span>takut</span><i style="--w:10.4%"></i><b>47</b></div>
-              <div class="viz-data__row"><span>sedih</span><i style="--w:9.5%"></i><b>43</b></div>
-              <div class="viz-data__row"><span>terkejut</span><i style="--w:9.3%"></i><b>42</b></div>
-              <div class="viz-data__row"><span>jijik</span><i style="--w:9.0%"></i><b>41</b></div>
+              <div class="viz-data__head mono"><span>Penyaringan data</span><span>UTKFace</span></div>
+              <div class="viz-data__row"><span>foto mentah</span><i style="--w:100%"></i><b>24.106</b></div>
+              <div class="viz-data__row"><span>lolos saring</span><i style="--w:51.4%"></i><b>12.394</b></div>
+              <div class="viz-data__row"><span>latih</span><i style="--w:4%"></i><b>953</b></div>
+              <div class="viz-data__row"><span>validasi</span><i style="--w:1%"></i><b>229</b></div>
+              <div class="viz-data__row"><span>uji</span><i style="--w:1.2%"></i><b>300</b></div>
             </div>
             <div class="card__body">
-              <div class="card__top"><span class="card__num">04</span><span class="tag tag--live">Skripsi · berjalan</span></div>
-              <h3>Pengenalan Ekspresi Wajah</h3>
-              <p>Riset skripsi yang sedang berjalan: mengenali 7 ekspresi wajah dengan model YOLO yang cukup ringan untuk perangkat edge, lalu menguji ketahanannya terhadap perubahan cahaya dan sudut kamera. Data ujinya tidak seimbang (lebih dari separuh foto berekspresi senang), jadi model dinilai dengan F1 per kelas, bukan akurasi saja.</p>
-              <ul class="chips" translate="no"><li>YOLO (Ultralytics)</li><li>Python</li><li>Edge device</li><li>Computer vision</li></ul>
+              <div class="card__top"><span class="card__num">04</span><span class="tag tag--live">Skripsi</span></div>
+              <h3>Deteksi Ekspresi Wajah</h3>
+              <p>Skripsi yang membandingkan YOLOv8s dan YOLOv10s dalam mendeteksi ekspresi senang, netral, dan negatif saat wajah miring, gelap, terlalu terang, atau tercermin. Kedua model diuji pada 23 kondisi dengan 300 foto yang sama, dan orang di data uji tidak ada di data latih.</p>
+              <ul class="chips" translate="no"><li>YOLOv8s</li><li>YOLOv10s</li><li>Python</li><li>Uji McNemar</li></ul>
             </div>
           </article>
           <div class="card card--end">
@@ -187,9 +191,9 @@
         Saya Hisyam, mahasiswa tingkat akhir Teknik Informatika IT-PLN. Saya mengerjakan UI/UX, frontend, dan backend, dengan perhatian pada hal yang sering terlewat: data yang harus akurat, proses yang tidak boleh berjalan dua kali, dan tampilan yang tetap mudah dipahami pemakainya setiap hari.
       </p>
       <div class="stats">
-        <div class="stat reveal-up"><span class="stat__num" data-counter="5">0</span><span class="stat__label">peran pengguna di Sistem Monitoring Petugas, masing-masing dengan hak akses dan tampilan sendiri</span></div>
-        <div class="stat reveal-up"><span class="stat__num" data-counter="48">0</span><span class="stat__label">layar dari dua aplikasi magang yang bisa kamu buka di galeri proyek, lengkap dengan flowchart alurnya</span></div>
-        <div class="stat reveal-up"><span class="stat__num" data-counter="3">0</span><span class="stat__label">sistem yang disambungkan satu skrip otomasi PLN: Google Sheets, AP2T, dan grup WhatsApp</span></div>
+        <div class="stat reveal-up"><span class="stat__num" data-counter="5">05</span><span class="stat__label">peran pengguna di Sistem Monitoring Petugas, masing-masing dengan hak akses dan tampilan sendiri</span></div>
+        <div class="stat reveal-up"><span class="stat__num" data-counter="48">48</span><span class="stat__label">layar dari dua aplikasi magang yang bisa kamu buka di galeri proyek, lengkap dengan flowchart alurnya</span></div>
+        <div class="stat reveal-up"><span class="stat__num" data-counter="3">03</span><span class="stat__label">sistem yang disambungkan satu skrip otomasi PLN: Google Sheets, AP2T, dan grup WhatsApp</span></div>
       </div>
     </section>
 
@@ -215,7 +219,7 @@
         <div class="skill reveal-up">
           <span class="skill__idx mono">/ ai</span>
           <h3>AI &amp; Computer Vision</h3>
-          <p>Melatih dan mengevaluasi model deteksi, lalu menjalankannya di perangkat dengan sumber daya terbatas.</p>
+          <p>Menyiapkan data, melatih model deteksi, lalu mengujinya pada kondisi yang tidak ideal.</p>
           <ul class="chips" translate="no"><li>YOLO (Ultralytics)</li><li>Python</li><li>Jupyter</li><li>Evaluasi model</li></ul>
         </div>
         <div class="skill reveal-up">
@@ -256,7 +260,7 @@
         </div>
         <div class="tl reveal-up">
           <span class="tl__date mono">2023 — sekarang</span>
-          <div><h3>S1 Teknik Informatika · IT-PLN</h3><p>Institut Teknologi PLN, Jakarta. Skripsi: pengenalan ekspresi wajah dengan YOLO di perangkat edge (sedang berjalan).</p></div>
+          <div><h3>S1 Teknik Informatika · IT-PLN</h3><p>Institut Teknologi PLN, Jakarta. Skripsi: perbandingan YOLOv8s dan YOLOv10s dalam deteksi ekspresi wajah pada variasi kondisi lingkungan.</p></div>
         </div>
       </div>
       <div class="certs" data-scene="certs">
@@ -286,7 +290,7 @@
     <section class="contact" id="kontak" data-scene="contact">
       <span class="overline reveal-fade"><span class="dot"></span>Terbuka untuk peluang</span>
       <h2 class="contact__title"><span data-split>Mari bangun</span> <span data-split>sesuatu yang</span> <span data-split><em class="serif">bisa diandalkan.</em></span></h2>
-      <p class="contact__lead reveal-fade">Magang saya selesai pertengahan Desember 2026 dan saya siap bekerja penuh waktu setelahnya sebagai fullstack developer, dari desain UI/UX sampai backend.</p>
+      <p class="contact__lead reveal-fade">Magang saya sudah selesai dan saya siap bekerja penuh waktu sebagai fullstack developer, dari desain UI/UX sampai backend.</p>
       <a class="btn btn--solid btn--xl magnetic" href="mailto:hisymhamzah27@gmail.com" data-cursor="Kirim"><span translate="no">hisymhamzah27@gmail.com</span></a>
       <ul class="socials">
         <li><a href="https://github.com/muhhisyamhamzah" target="_blank" rel="noopener" data-cursor>GitHub ↗</a></li>
@@ -294,6 +298,7 @@
         <li><a href="/CV-Muh-Hisyam-Hamzah.pdf" target="_blank" rel="noopener" data-cursor>Lihat CV ↗</a></li>
         <li><button class="copy-email" type="button" data-copy="hisymhamzah27@gmail.com" data-cursor>Salin email</button></li>
       </ul>
+      <p class="sr-only" role="status" data-copy-status></p>
     </section>
   </main>
 
@@ -304,7 +309,7 @@
       <span class="gallery__count mono" aria-live="polite"></span>
       <button class="gallery__close" type="button" aria-label="Tutup galeri" data-cursor>✕</button>
     </div>
-    <div class="gallery__stage" tabindex="0"><img class="gallery__img" alt="" decoding="async" /></div>
+    <div class="gallery__stage" tabindex="0" role="region" aria-label="Gambar"><img class="gallery__img" alt="" decoding="async" /></div>
     <div class="gallery__foot">
       <p class="gallery__desc"></p>
       <div class="gallery__nav">
@@ -322,6 +327,6 @@
     <a href="#top" data-cursor>Kembali ke atas ↑</a>
   </footer>
 
-  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/main.js" onerror="tampilkanIsi()"></script>
 </body>
 </html>
